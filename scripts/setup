@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Installs everything the project needs, starting from a clean Linux machine.
+# Installs everything the project needs, starting from a clean Linux machine
+# with Node.js (see "engines" in package.json).
 # It must be safe to run twice, and must never ask a question.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# The director replaces the two lines below with the install commands, such as:
-#   npm ci
-echo "scripts/setup is not configured yet. See docs/spec.md for the chosen technology." >&2
-exit 1
+npm ci
+
+# The browser for the page tests. Claude's cloud machines cannot download one but
+# have it here already. playwright.config.ts looks in the same place.
+if [ ! -x /opt/pw-browsers/chromium ]; then
+  npx playwright install chromium
+fi

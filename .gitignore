@@ -13,5 +13,5 @@ artifacts/
 Thumbs.db
 *.swp
 
-# The director adds the project's own generated folders below, such as
-# node_modules/ or build/.
+# Installed packages
+node_modules/

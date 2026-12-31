@@ -23,10 +23,16 @@ check() {
   summary+="$result  $name ($((SECONDS - start))s)"$'\n'
 }
 
-# --- Checks: the director adds them here, fastest first. Examples: -----------
-# check "Lint"        npm run lint
-# check "Tests"       npm test
-# check "Smoke test"  npm run smoke
+# Start empty, so that evidence from an earlier run is never mistaken for new.
+rm -rf artifacts
+mkdir artifacts
+
+# --- Checks, fastest first ---------------------------------------------------
+# New tests are found by themselves: src/**/*.test.ts and tests/*.spec.ts.
+check "Lint"       npm run lint
+check "Types"      npm run typecheck
+check "Tests"      npm test
+check "Page tests" npm run test:page
 
 # --- Summary -----------------------------------------------------------------
 echo
