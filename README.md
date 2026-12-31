@@ -1,19 +1,28 @@
-# Project template
+# Chess Game
 
-A starting point for projects built by AI agents and directed by a human.
+A calm chess game for one player in a desktop browser. It follows the official
+rules, and you play against bots whose logic is easy to explain:
 
-## Start a new project
-1. On GitHub, choose **Use this template**, then **Create a new repository**.
-2. Give the Claude GitHub App access to the new repository.
-3. At claude.ai/code, create a project and add the repository to it.
-4. Paste `docs/director.md` into **Project settings > General > Project
-   instructions**.
-5. Tell the director what you want to make. It takes over from there.
+- **Random** plays any legal move.
+- **Greedy** wins the most material it can right now.
+- **Thinker** looks a few moves ahead and picks the best outcome.
 
-The director replaces this README with one about your project.
+After each bot move, the game shows how the bot scored that move and some of the
+others it considered. You can also let two bots play each other.
+
+The project is also a practical example of building software with AI agents,
+directed by a human.
+
+## Status
+Nothing can be played yet. `docs/spec.md` describes what will be built, and in
+which steps. The instructions for installing and starting the game will be added
+here with the first playable version.
 
 ## Where things are
+- `docs/spec.md`: what we are building
+- `docs/vision.md`: how it should feel
+- `docs/decisions.md`: what has been decided, and why
+- `docs/profile.md`: how this type of project is built and checked
+- `docs/director.md`: how the work is planned and assigned
 - `AGENTS.md`: the rules every agent follows
-- `docs/`: what we are building, and what has been decided
-- `profiles/`: what differs per type of project. The director keeps one.
 - `scripts/`: installing the project and checking that it works
