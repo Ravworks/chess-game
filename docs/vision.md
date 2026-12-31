@@ -11,8 +11,8 @@ small, satisfying response.
 ## Pillars
 When two ideas conflict, the one that fits the higher pillar wins.
 
-1. **Correct before clever.** The game follows the official rules. Nothing on
-   screen may suggest something that the rules do not allow.
+1. **Correct before clever.** The game follows the official rules. Once the
+   rules are in, nothing on screen may suggest a move they do not allow.
 2. **Easy to explain.** Each bot follows one idea you can say in a sentence, and
    the game shows the real numbers behind its choice, never an invented story.
 3. **Calm over exciting.** Few colours, few words, no hurry. Only the thing that

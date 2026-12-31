@@ -1,14 +1,14 @@
 # Chess Game
 
-A calm chess game for one player in a desktop browser. It follows the official
-rules, and you play against bots whose logic is easy to explain:
+A calm chess game for one player in a desktop browser. When finished, it follows
+the official rules, and you play against bots whose logic is easy to explain:
 
 - **Random** plays any legal move.
-- **Greedy** wins the most material it can right now.
+- **Greedy** takes the most valuable piece it can.
 - **Thinker** looks a few moves ahead and picks the best outcome.
 
-After each bot move, the game shows how the bot scored that move and some of the
-others it considered. You can also let two bots play each other.
+After each bot move, the game will show how the bot scored that move and some of the
+others it considered. You will also be able to let two bots play each other.
 
 The project is also a practical example of building software with AI agents,
 directed by a human.

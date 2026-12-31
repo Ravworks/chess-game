@@ -20,6 +20,51 @@ What has been settled, and why. Newest first.
 
 -->
 
+## D-10: Details of game setup, arrows and replay
+- **Status:** to be confirmed when M4 and M5 are planned
+- **Date:** 2026-12-31
+- **Decided by:** director
+- **Why:** These are the simplest readings of what the human asked for.
+  - Undo takes back the player's last move and the bot's answer to it.
+  - When two bots play, the player can pause, to study a move.
+  - Arrows are drawn with the right mouse button. They stay until the player
+    clears them or a new game starts, and never affect the game.
+  - The replay covers the game that just ended. It is gone when the next game
+    starts or the page closes, because saved games are out of scope.
+- **Rejected:** Clearing the arrows after every move: tidier, but it wipes out a
+  plan of several moves.
+- **Reconsider if:** the human expects something else when trying them.
+
+## D-9: How the bots score their moves
+- **Status:** to be confirmed when M3 is planned
+- **Date:** 2026-12-31
+- **Decided by:** director
+- **Why:** Each score must be simple enough to check by hand. Pieces count as
+  pawn 1, knight 3, bishop 3, rook 5 and queen 9.
+  - Random gives every legal move the same chance.
+  - Greedy counts the captured piece, plus the value gained by a promotion.
+  - Thinker looks 3 single moves ahead: its own, the reply, and its own again. It
+    assumes both sides play their best and compares the pieces left at the end.
+    Checkmate beats any number of pieces, and a draw counts as 0.
+  - Equal best moves are chosen between at random. The panel shows the played
+    move and up to four others, and says how many were equally good.
+- **Rejected:** Also counting the position of pieces: stronger play, but scores
+  that are hard to explain.
+- **Known limits:** Thinker does not look past its last move, so it can take a
+  protected piece there and miss that it will be taken back. It has no opinion
+  about quiet positions, so it plays those at random.
+- **Reconsider if:** the human finds the bots too weak, too strong or too alike.
+
+## D-8: Start with a board without rules
+- **Date:** 2026-12-31
+- **Decided by:** human
+- **Why:** The first milestone is about the basic layout and moving pieces, so
+  there is something to look at and judge early. The rules follow in M2, and the
+  bots in M3 because they need the rules to know which moves they may choose.
+- **Rejected:** Starting with a game against Random: closer to real chess, but it
+  takes longer before there is anything to try.
+- **Reconsider if:** the human wants a different order.
+
 ## D-7: No user interface framework
 - **Date:** 2026-12-31
 - **Decided by:** director
@@ -44,6 +89,7 @@ What has been settled, and why. Newest first.
 - **Reconsider if:** the game needs online play or accounts.
 
 ## D-5: Use chess.js for the rules
+- **Status:** to be confirmed when M2 is planned
 - **Date:** 2026-12-31
 - **Decided by:** director
 - **Why:** Playing without rule errors is a main measure of success, and this
@@ -57,9 +103,10 @@ What has been settled, and why. Newest first.
   ten times slower, so do not use it inside Thinker's search. The library treats
   three repetitions and 50 moves as the end of the game. Our rules do not (D-4),
   so do not use its `isGameOver()` or `isDraw()`.
-- **Reconsider if:** Thinker cannot meet AC-12, or should look further ahead.
+- **Reconsider if:** Thinker is too slow, or should look further ahead.
 
 ## D-4: Draws follow the official rules, with a claim button
+- **Status:** to be confirmed when M2 is planned
 - **Date:** 2026-12-31
 - **Decided by:** director
 - **Why:** The human asked for the official rules. There, three repetitions or
@@ -82,20 +129,16 @@ What has been settled, and why. Newest first.
   cannot tell a different story from what the bot did.
 - **Rejected:** A sentence such as "I took your knight because it was worth the
   most": friendlier to read, but it hides the comparison.
-- **Reconsider if:** the scores do not make the moves understandable (AC-13).
+- **Reconsider if:** the scores do not make the moves understandable.
 
 ## D-2: Three bots with one idea each
 - **Date:** 2026-12-31
 - **Decided by:** human
 - **Why:** The bots should differ in difficulty, not be too difficult, and above
   all have logic that is clear to explain. Random, Greedy and Thinker each add
-  one idea to the one before. The director chose the details: Greedy also counts
-  the value gained by a promotion, and Thinker counts only material.
+  one idea to the one before.
 - **Rejected:** A strong engine such as Stockfish with a difficulty slider, or an
   AI model: neither can show simple, honest reasons for its moves.
-- **Known limits:** Thinker does not look past its last move, so it can take a
-  protected piece there and miss that it will be taken back. It also has no
-  opinion about quiet positions, so it plays those at random.
 - **Reconsider if:** the human finds the bots too weak, too strong or too alike.
 
 ## D-1: Single player, with bots able to play each other
