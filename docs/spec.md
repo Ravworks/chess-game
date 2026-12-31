@@ -12,8 +12,8 @@ learning how to build software with AI agents, so simple and understandable
 wins over clever.
 
 ## Who it is for
-Martijn, on a desktop computer with a mouse and keyboard. The player knows how
-the chess pieces move. The game does not teach the rules.
+One player, on a desktop computer with a mouse and keyboard, who knows how the
+chess pieces move. The game does not teach the rules.
 
 ## In scope
 <!-- What the first version must do. Keep it small. -->
@@ -51,10 +51,10 @@ the chess pieces move. The game does not teach the rules.
 | AC-1 | The page shows a board of 8 by 8 squares with White at the bottom, a light square in the bottom right corner, and the letters a to h and numbers 1 to 8 along the edges. | verify |
 | AC-2 | When the page opens, all 32 pieces are in their official starting places. | verify |
 | AC-3 | Dragging a piece to any other square moves it there, whatever its type or colour and whoever moved last. | verify |
-| AC-4 | Clicking a piece selects it and marks it visibly. Clicking another square then moves it there, and clicking the same piece again cancels the selection. | verify |
+| AC-4 | Clicking a piece selects it and marks it visibly. Clicking another square then moves it there, and clicking the same piece again cancels the selection. After any move or drag, nothing is selected. | verify |
 | AC-5 | A piece that moves to an occupied square replaces the piece there, whatever its type or colour. | verify |
 | AC-6 | Dropping a piece outside the board or on its own square, or clicking an empty square with nothing selected, changes no piece. | verify |
-| AC-7 | The whole board is visible without scrolling in windows of 1280 by 720 and 1920 by 1080 pixels. | verify |
+| AC-7 | The whole board is visible without scrolling when the page area inside the browser window is 1280 by 600 or 1920 by 950 pixels. | verify |
 | AC-8 | The board looks calm, the pieces are easy to tell apart, and moving them feels pleasant. | human |
 
 ## Milestones
@@ -95,8 +95,9 @@ type Position = ReadonlyMap<Square, Piece> // empty squares are left out
 
 startPosition(): Position
 
-// Returns a new position and leaves the old one unchanged. A piece on `to` is
-// replaced. If `from` is empty or equal to `to`, the position stays the same.
+// Never changes the position it is given. Returns a new position with the piece
+// moved, replacing any piece on `to`. If `from` is empty or equal to `to`, it
+// returns the same object. Throws if a square is not 'a1' to 'h8'.
 // M2 replaces this function with one that follows the rules of chess.
 movePiece(position: Position, from: Square, to: Square): Position
 ```
@@ -110,7 +111,7 @@ On the page, each square is an element with `data-square="e4"`, and with
 - **Technology:** TypeScript, built with Vite, and drawn with ordinary HTML, CSS
   and SVG, without a user interface framework. ESLint, Vitest and Playwright do
   the checks. `docs/decisions.md` explains the main choices.
-- It runs on the player's own computer with Node.js 22 or newer. After
+- It runs on the player's own computer with Node.js 22.13 or newer. After
   installing, it needs no internet connection and no paid service.
 - It works in current desktop versions of Chrome, Edge and Firefox. `verify`
   tests it in Chromium, the open-source base of Chrome and Edge.

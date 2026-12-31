@@ -95,12 +95,12 @@ What has been settled, and why. Newest first.
 - **Why:** Playing without rule errors is a main measure of success, and this
   small, free library (BSD-2-Clause) is widely used for exactly this. It stays
   behind our own `src/rules`, so it can be replaced without touching the rest.
-  A quick trial of Thinker's search in two busy positions took about 1.4 seconds
-  or less with its public functions.
+  In quick trials, a search like Thinker's took between 1 and 4 seconds in busy
+  positions, so its speed needs a real test before M3 depends on it.
 - **Rejected:** Writing the rules ourselves: a good exercise and faster to
   search, but more work and a much larger chance of rule errors.
-- **Watch out:** `moves({ verbose: true })` made the same kind of search about
-  ten times slower, so do not use it inside Thinker's search. The library treats
+- **Watch out:** `moves({ verbose: true })` made the same kind of search
+  several times slower, so do not use it inside Thinker's search. The library treats
   three repetitions and 50 moves as the end of the game. Our rules do not (D-4),
   so do not use its `isGameOver()` or `isDraw()`.
 - **Reconsider if:** Thinker is too slow, or should look further ahead.
@@ -117,8 +117,8 @@ What has been settled, and why. Newest first.
   common on chess sites, but not the official rule.
 - **Known limits:** A claim is possible once the position is on the board, not
   by announcing a move that would cause it. Some rare blocked positions where
-  nobody can win are not recognised at once. They end by repetition or at 75
-  moves.
+  nobody can win should end at once, but the library does not recognise them.
+  They end by repetition or at 75 moves.
 - **Reconsider if:** bot games feel endless.
 
 ## D-3: The game shows scores instead of a sentence
