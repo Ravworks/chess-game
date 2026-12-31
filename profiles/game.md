@@ -9,7 +9,6 @@ say whether it is good.
   about them?
 - What should it not be?
 - Who plays it, on what device, and how long is one session?
-- What makes a player want another round?
 
 ## Extra file: `docs/vision.md`
 Create it together with the spec, in at most one page:
