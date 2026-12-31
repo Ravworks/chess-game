@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# The only definition of "works". Runs every check, prints a summary, and
+# fails if any check failed. With no checks at all, it also fails.
+#
+# Save screenshots, logs and other evidence in artifacts/. GitHub attaches
+# that folder to the pull request's check.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+summary=""
+failed=0
+
+# Usage: check "Name shown in the summary" command arguments...
+check() {
+  local name="$1" result="PASS" start=$SECONDS
+  shift
+  echo
+  echo "=== $name"
+  if ! "$@"; then
+    result="FAIL"
+    failed=1
+  fi
+  summary+="$result  $name ($((SECONDS - start))s)"$'\n'
+}
+
+# --- Checks: the director adds them here, fastest first. Examples: -----------
+# check "Lint"        npm run lint
+# check "Tests"       npm test
+# check "Smoke test"  npm run smoke
+
+# --- Summary -----------------------------------------------------------------
+echo
+if [ -z "$summary" ]; then
+  echo "scripts/verify is not configured yet: it has no checks." >&2
+  exit 1
+fi
+echo "=== Summary"
+printf '%s' "$summary"
+exit "$failed"
