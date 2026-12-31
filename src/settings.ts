@@ -1,0 +1,38 @@
+// Every value that changes how the game looks and feels, in one place.
+// Change one, save, and the page shows it at once.
+export const settings = {
+  // The page around the board. Keep it quiet, so that the board stands out.
+  pageColor: '#f3f1ea',
+
+  // The two kinds of squares. The pieces must stay easy to see on both.
+  lightSquareColor: '#ecebdc',
+  darkSquareColor: '#8ea488',
+
+  // The letters and numbers along the edges of the board.
+  labelColor: '#5f6b5c',
+
+  // White's pieces: the inside, and the lines around and inside them.
+  whitePieceColor: '#fffefa',
+  whitePieceLineColor: '#2b2d2a',
+
+  // Black's pieces: the inside, the line around them, and the lines inside them.
+  blackPieceColor: '#363a37',
+  blackPieceLineColor: '#1d1f1d',
+  blackPieceDetailColor: '#ecebdc',
+
+  // The height and width of a piece, as a part of its square. 1 fills the square.
+  pieceSize: 0.92,
+
+  // The strip beside the board that holds the letters and numbers, in pixels.
+  labelSpace: 28,
+
+  // The height of the letters and numbers, in pixels.
+  labelTextSize: 14,
+
+  // The least empty space between the board with its labels and the edge of the
+  // window, in pixels. The board is as large as the rest of the window allows.
+  windowMargin: 16,
+
+  // How round the corners of the board are, in pixels. 0 is square.
+  boardCornerRadius: 4,
+}

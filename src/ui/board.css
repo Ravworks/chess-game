@@ -1,0 +1,100 @@
+/* Where everything on the page goes. The variables without a value here, such as
+   --page-color, come from src/settings.ts. */
+
+body {
+  margin: 0;
+  background: var(--page-color);
+}
+
+#app {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+}
+
+/* Ten columns: the numbers, the eight squares, and an empty strip as wide as the
+   numbers, which keeps the squares in the middle of the window. */
+.board {
+  /* The largest whole number of pixels that fits. Parts of a pixel would leave
+     thin lines between the squares. */
+  --square-size: round(
+    down,
+    min(
+      (100dvw - 2 * var(--window-margin) - 2 * var(--label-space)) / 8,
+      (100dvh - 2 * var(--window-margin) - var(--label-space)) / 8
+    ),
+    1px
+  );
+  display: grid;
+  grid-template-columns:
+    var(--label-space) repeat(8, var(--square-size)) var(--label-space);
+  grid-template-rows: repeat(8, var(--square-size)) var(--label-space);
+  user-select: none;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+}
+
+.square.light {
+  background: var(--light-square-color);
+}
+
+.square.dark {
+  background: var(--dark-square-color);
+}
+
+.square[data-square='a8'] {
+  border-top-left-radius: var(--board-corner-radius);
+}
+
+.square[data-square='h8'] {
+  border-top-right-radius: var(--board-corner-radius);
+}
+
+.square[data-square='a1'] {
+  border-bottom-left-radius: var(--board-corner-radius);
+}
+
+.square[data-square='h1'] {
+  border-bottom-right-radius: var(--board-corner-radius);
+}
+
+.label {
+  display: grid;
+  place-items: center;
+  color: var(--label-color);
+  font: var(--label-text-size) / 1 system-ui, sans-serif;
+}
+
+/* Every row starts with its number, and the last row starts with the letter a
+   below the first square. */
+.label.rank {
+  grid-column: 1;
+}
+
+.square + .label.file {
+  grid-column: 2;
+}
+
+.piece {
+  width: var(--piece-size);
+  height: var(--piece-size);
+}
+
+.piece svg {
+  display: block;
+}
+
+/* The pictures in pieces/ use these three colours. */
+.piece.white {
+  --piece-fill: var(--white-piece-color);
+  --piece-outline: var(--white-piece-line-color);
+}
+
+.piece.black {
+  --piece-fill: var(--black-piece-color);
+  --piece-outline: var(--black-piece-line-color);
+  --piece-detail: var(--black-piece-detail-color);
+}
