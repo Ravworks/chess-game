@@ -77,6 +77,15 @@ test('the letters and numbers are beside their own squares', async ({ page }) =>
     expect(label.y + label.height / 2, rank).toBe(a1.y + (0.5 - row) * a1.height)
     expect(label.x + label.width, rank).toBeLessThanOrEqual(a1.x)
   }
+
+  // Large enough to read, and not in the colour of the page.
+  for (const text of [...files, ...ranks]) {
+    const label = page.getByText(text, { exact: true })
+    const fontSize = await label.evaluate((e) => getComputedStyle(e).fontSize)
+    expect(parseFloat(fontSize), text).toBeGreaterThanOrEqual(10)
+    await expect(label).toHaveCSS('color', toRgb(settings.labelColor))
+  }
+  expect(settings.labelColor).not.toBe(settings.pageColor)
 })
 
 test('all 12 kinds of piece are drawn on the right squares', async ({ page }) => {
