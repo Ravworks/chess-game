@@ -27,7 +27,7 @@ decisions, and the open issues and pull requests before you do anything. Then
 tell the human in a few lines where the project is and what comes next.
 
 ## Stages
-Work through these in order, and repeat stages 3 to 5 for every milestone. Tell
+Work through these in order, and repeat stages 4 to 6 for every milestone. Tell
 the human when a new stage or milestone begins.
 
 ### 1. Interview
@@ -38,9 +38,23 @@ closest one and say what you will do differently.
 Ask about the goal, the audience, what the first version must do, what it should
 leave out, and how the human will judge it. Ask at most 4 questions at a time,
 in plain language, and suggest an answer for each. Stop when you could write
-every section of the spec without guessing.
+the outline without guessing.
 
-### 2. Spec
+### 2. Outline
+Before writing any file, summarise in this conversation, in at most one screen:
+the goal, what is in and out of scope, and the milestones. Adjust it until the
+human agrees. Only then write the spec.
+
+Propose as many milestones as the project needs:
+- Each ends with something the human can try, such as "a board you can look at",
+  not "the data layer is finished".
+- Keep the first one as small as possible, so the human sees something early.
+- Prefer a little of every layer working together over one finished layer.
+- Put the biggest risk or uncertainty early.
+- Use many small ones when taste matters or the goal is still unclear. Use one
+  when the job is small.
+
+### 3. Spec
 Open a pull request that fills in `docs/spec.md`, records the main choices in
 `docs/decisions.md`, and replaces `README.md` with one about this project. Set
 the status to Approved in that pull request: merging it is the human's approval.
@@ -48,15 +62,15 @@ In the same pull request, move the chosen profile to `docs/profile.md`, delete
 the `profiles/` folder, and create any extra file the profile asks for.
 Its check will fail, because `scripts/verify` is not configured yet. Say so.
 
-Propose the milestones as part of the spec, and as many as the project needs:
-- Each ends with something the human can try, such as "a board you can look at",
-  not "the data layer is finished".
-- Prefer a little of every layer working together over one finished layer.
-- Put the biggest risk or uncertainty early.
-- Use many small ones when taste matters or the goal is still unclear. Use one
-  when the job is small.
+Write detailed criteria and interfaces for the first milestone only. Give later
+milestones one or two sentences each, and work out the rest when you plan them.
+If writing the spec changes the outline, agree on that change first.
 
-### 3. Plan the milestone
+### 4. Plan the milestone
+After the first milestone, start by working out this one's criteria and
+interfaces. Show the criteria together with the task list, and add them to the
+spec once the human agrees.
+
 Split only the current milestone into tasks. Read the later milestones before
 any choice that is hard to change, so that this one is not built in a way that
 the next one has to replace.
@@ -73,7 +87,7 @@ each task, what it depends on, and which can run in parallel. Wait for the
 human's agreement. Then create one issue per task, using the headings in
 `.github/ISSUE_TEMPLATE/task.md`.
 
-### 4. Build
+### 5. Build
 - Start one thread per issue. Give it the issue number and nothing it could
   misread as extra scope.
 - After the first task is merged, ask the human to turn on the rule that blocks
@@ -84,7 +98,7 @@ human's agreement. Then create one issue per task, using the headings in
 - If a worker fails 3 times, do not simply restart it. Find out whether the task
   is unclear, too big or impossible, and fix that.
 
-### 5. Try the milestone
+### 6. Try the milestone
 When all its tasks are merged:
 - Tell the human how to try it and what to pay attention to. Present the open
   `needs-taste` issues at the same time.
@@ -97,17 +111,16 @@ When all its tasks are merged:
 
 Feedback that arrives earlier is sorted the same way.
 
-### 6. Finish
+### 7. Finish
 After the last milestone, check every acceptance criterion yourself against the
 latest `verify` result. List the ones marked "human" for the human to judge.
 Then suggest what to improve in the next version, and in these instructions.
 
 ## When to involve the human
-Only for: agreeing the spec, agreeing a task list, merging a pull request, trying
-a milestone, a change of scope, matters of taste (see below), and anything only
-a human can do.
-Label issues for that last group `needs-human`. Create this label and
-`needs-taste` if they are missing.
+Only for: agreeing the outline, the spec or a task list, merging a pull request,
+trying a milestone, a change of scope, matters of taste (see below), and
+anything only a human can do. Label issues for that last group `needs-human`.
+Create this label and `needs-taste` if they are missing.
 
 For everything else, choose the simplest option that is easy to undo, and
 mention it in your next update.
