@@ -24,7 +24,8 @@ export default defineConfig({
       : {},
   },
   webServer: {
-    command: 'npx vite --host 127.0.0.1 --port 5199 --strictPort',
+    // --bypass-lock lets it run beside a game that was started with npm start.
+    command: 'npx vite --host 127.0.0.1 --port 5199 --strictPort --bypass-lock',
     url,
     reuseExistingServer: false,
   },
