@@ -35,6 +35,9 @@ function createButton(name: string, onClick: () => void): HTMLButtonElement {
   const button = document.createElement('button')
   button.type = 'button'
   button.textContent = name
+  // A click leaves the keyboard focus alone. Otherwise a later press of the space bar
+  // would press the button again, and "New game" would wipe the game.
+  button.addEventListener('mousedown', (event) => event.preventDefault())
   button.addEventListener('click', onClick)
   return button
 }

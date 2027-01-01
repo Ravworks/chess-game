@@ -274,6 +274,22 @@ for (const { name, fen, prepare } of [
   })
 }
 
+test('"New game" works by keyboard, but not by accident after a click', async ({ page }) => {
+  await page.goto('/')
+  await newGameButton(page).click()
+  await play(page, 'e2e4')
+  const moved = { e2: null, e4: 'white-pawn' }
+  for (const key of ['Space', 'Enter']) {
+    await page.keyboard.press(key)
+    await expectBoard(page, moved, { lastMove: 'e2 e4' })
+  }
+
+  await page.keyboard.press('Tab')
+  await expect(newGameButton(page)).toBeFocused()
+  await page.keyboard.press('Space')
+  await expectBoard(page, {})
+})
+
 for (const size of SIZES) {
   const name = `${size.width}x${size.height}`
 
