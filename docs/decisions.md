@@ -2,8 +2,8 @@
 
 What has been settled, and why. Newest first.
 
-- Only the director edits this file. Workers propose a decision in their pull
-  request.
+- Only the director edits this file. Workers propose a decision in a
+  comment on their issue.
 - Record a choice if someone could reasonably have chosen differently and it
   would be costly to change later. Skip the small ones.
 - Do not reopen a decision unless its "Reconsider if" has happened. To replace
