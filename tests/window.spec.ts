@@ -74,13 +74,15 @@ for (const { about, width, height, side, scrolls } of WINDOWS) {
     await openFullPanel(page)
     await page.screenshot({ path: `artifacts/window-${width}x${height}.png` })
 
+    // `width` leaves out the room for a scrollbar, also when that is not there.
     const room = await page.evaluate(() => {
-      const { clientWidth, clientHeight, scrollWidth, scrollHeight } =
-        document.documentElement
-      return { clientWidth, clientHeight, scrollWidth, scrollHeight }
+      const { clientHeight, scrollHeight } = document.documentElement
+      scrollTo(50, 0)
+      const sideways = scrollX
+      scrollTo(0, 0)
+      return { width: document.body.clientWidth, clientHeight, scrollHeight, sideways }
     })
-    // Less when the page keeps room for a scrollbar that is not there.
-    expect(room.scrollWidth, 'no scrolling sideways').toBeLessThanOrEqual(room.clientWidth)
+    expect(room.sideways, 'no scrolling sideways').toBe(0)
     if (!scrolls) expect(room.scrollHeight).toBe(room.clientHeight)
 
     // The board has square squares of one size.
@@ -96,7 +98,7 @@ for (const { about, width, height, side, scrolls } of WINDOWS) {
     const board = await boxOf(page.locator('.board'))
     expect(board.x).toBeGreaterThanOrEqual(0)
     expect(board.y).toBeGreaterThanOrEqual(0)
-    expect(board.x + board.width).toBeLessThanOrEqual(room.clientWidth)
+    expect(board.x + board.width).toBeLessThanOrEqual(room.width)
     if (height >= 300) expect(board.y + board.height).toBeLessThanOrEqual(height)
     expect(size * 8).toBeGreaterThan(Math.min(width, height) * 0.6)
 
