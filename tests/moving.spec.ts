@@ -8,6 +8,7 @@ import {
   expectPieces,
   middleOf,
   moveMouseTo,
+  openPage,
   openPosition,
   squareOf,
   WAYS_TO_MOVE,
@@ -18,7 +19,7 @@ import { expect, test } from './test'
 test.describe.configure({ mode: 'parallel' })
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await expectBoard(page, {})
 })
 

@@ -9,7 +9,9 @@ export type Board = {
   element: HTMLElement
   // Draws this state in place of the one that is on the board, with the selected
   // piece, the squares it may go to, the last move and a king in check marked.
-  show(state: GameState, selected: Square | null): void
+  // `canPickUp` is whether the player may move now: then the mouse shows a hand on the
+  // pieces of the side to move.
+  show(state: GameState, selected: Square | null, canPickUp: boolean): void
   // Holds the piece on this square at a point in the window, until the next show().
   drag(square: Square, x: number, y: number): void
   // The square at a point in the window, or null outside the squares.
@@ -37,8 +39,8 @@ export function createBoard(): Board {
 
   return {
     element,
-    show(state, selected) {
-      const { position, turn, result, legalMoves, lastMove, isCheck } = state
+    show(state, selected, canPickUp) {
+      const { position, turn, legalMoves, lastMove, isCheck } = state
       const targets = new Map<Square, LegalMove>()
       for (const move of legalMoves) {
         if (move.from === selected) targets.set(move.to, move)
@@ -53,7 +55,7 @@ export function createBoard(): Board {
           delete square.dataset.piece
           square.replaceChildren()
         }
-        square.classList.toggle('movable', !result && piece?.color === turn)
+        square.classList.toggle('movable', canPickUp && piece?.color === turn)
 
         mark(square, 'selected', name === selected && 'true')
         const target = targets.get(name)

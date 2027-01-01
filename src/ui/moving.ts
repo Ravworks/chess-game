@@ -19,7 +19,9 @@ export function letPlayerMove(board: Board, game: CurrentGame): void {
 
   // Drawing again also puts a dragged piece down.
   function draw(): void {
-    board.show(game.state, game.selected)
+    const { state, selected, players } = game
+    const canPickUp = !state.result && players[state.turn] === 'person'
+    board.show(state, selected, canPickUp)
   }
 
   // Pressing a piece of the side to move selects it, so then the mouse holds it.
@@ -104,9 +106,10 @@ export function letPlayerMove(board: Board, game: CurrentGame): void {
     if (press) event.preventDefault()
   })
 
-  game.onEvent((event) => {
-    // A new game or a claimed draw can come while the mouse holds a piece.
-    if (event !== 'pick-up') press = null
+  game.onEvent(() => {
+    // A new game, a claimed draw or the move of a bot can come while the mouse button
+    // is down. Another bot can also be chosen then, which leaves the piece selected.
+    if (!game.selected) press = null
     draw()
   })
   draw()

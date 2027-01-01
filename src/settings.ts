@@ -82,6 +82,10 @@ export const settings = {
   // How round the corners of the board are, in pixels. 0 is square.
   boardCornerRadius: 4,
 
+  // How long a bot waits before it moves, in milliseconds. Long enough to see your own
+  // move first, short enough not to wait for it.
+  botPause: 600,
+
   // How loud all sounds are. 1 plays the files in src/ui/sounds as they are, 0.5 at
   // half of that, and 0 is silent.
   soundVolume: 1,

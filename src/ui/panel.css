@@ -21,7 +21,7 @@
 
 /* "Claim draw" comes and goes, so it is the last one: the others never move, and a
    second click on it cannot land on another button. */
-.buttons {
+.controls {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -29,8 +29,8 @@
   margin-top: 16px;
 }
 
-.buttons button {
-  min-width: 130px;
+.controls button,
+.controls select {
   padding: 7px 16px;
   border: 1px solid var(--button-line-color);
   border-radius: 6px;
@@ -40,6 +40,25 @@
   cursor: pointer;
 }
 
-.buttons button:hover {
+.controls button {
+  min-width: 130px;
+}
+
+/* The name and the list share one line, which leaves more room below. */
+.opponent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.controls select {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 8px;
+}
+
+.controls button:hover,
+.controls select:hover {
   background: var(--button-hover-color);
 }

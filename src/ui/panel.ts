@@ -1,10 +1,11 @@
+import { bots } from '../bots'
 import type { Color, GameState } from '../rules'
 import type { CurrentGame } from './game'
 import './panel.css'
 import type { Sound } from './sound'
 
 // Makes the panel beside the board, which says how the game stands and has the
-// buttons.
+// controls.
 export function createPanel(game: CurrentGame, sound: Sound): HTMLElement {
   const element = document.createElement('div')
   element.className = 'panel'
@@ -13,24 +14,46 @@ export function createPanel(game: CurrentGame, sound: Sound): HTMLElement {
   status.role = 'status' // screen readers say it aloud when it changes
 
   const claimDraw = createButton('Claim draw', () => game.claimDraw())
-  const buttons = document.createElement('div')
-  buttons.className = 'buttons'
-  buttons.append(
+  const controls = document.createElement('div')
+  controls.className = 'controls'
+  controls.append(
     createButton('New game', () => game.startAgain()),
     createSoundButton(sound),
+    createOpponentList(game),
     claimDraw, // stays the last one, see panel.css
   )
-  element.append(status, buttons)
+  element.append(status, controls)
 
   function show(): void {
-    const { result, drawClaim } = game.state
+    const { result } = game.state
     status.className = result ? 'status ended' : 'status'
     status.textContent = describe(game.state)
-    claimDraw.hidden = !drawClaim
+    claimDraw.hidden = !game.canClaimDraw
   }
   game.onEvent(show)
   show()
   return element
+}
+
+// The list with the bots, for the side of Black. Nothing in it is selected if a person
+// plays that side.
+function createOpponentList(game: CurrentGame): HTMLElement {
+  const label = document.createElement('label')
+  label.className = 'opponent'
+  const list = document.createElement('select')
+  list.append(...bots.map((bot) => new Option(bot.label, bot.name)))
+  label.append('Opponent', list)
+
+  list.addEventListener('change', () => {
+    const bot = bots.find(({ name }) => name === list.value)
+    if (bot) game.setPlayer('black', bot.name)
+  })
+  function show(): void {
+    list.selectedIndex = bots.findIndex(({ name }) => name === game.players.black)
+  }
+  game.onEvent(show)
+  show()
+  return label
 }
 
 // The button keeps the name "Sound". Whether it is on is there to see, and screen
