@@ -22,4 +22,4 @@ about: One piece of work for one worker
 - [ ] `scripts/verify` passes, with tests covering the new behaviour
 
 ## Depends on
-<!-- Issues that must be merged first, or "nothing". -->
+<!-- Issues that must be finished in the milestone branch first, or "nothing". -->

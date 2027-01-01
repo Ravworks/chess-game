@@ -4,12 +4,14 @@ Every agent reads this file at the start of a session. Keep it short: a rule
 belongs here only if breaking it has caused a problem, or would be costly.
 
 ## Before you start
-1. Read `docs/spec.md` (what we are building), `docs/profile.md` (how this type
+1. Create your branch from the latest milestone branch you were given, and read
+   everything below there, not on `main`.
+2. Read `docs/spec.md` (what we are building), `docs/profile.md` (how this type
    of project is built and checked) and `docs/decisions.md` (what is already
    settled, and why).
-2. Read the issue you were given. If its goal or acceptance criteria are
+3. Read the issue you were given. If its goal or acceptance criteria are
    missing or contradict the spec, ask in the issue and stop.
-3. If the spec on `main` still says Draft, only work on the spec itself.
+4. If the spec on `main` still says Draft, only work on the spec itself.
 
 ## Commands
 - `scripts/setup` installs everything from a clean machine.
@@ -28,10 +30,14 @@ When your issue is done:
    milestone branch instead of `main`. Fix what it finds.
 2. Merge the latest milestone branch into yours and run `scripts/verify` again.
    If it passes, push the result to the milestone branch. Never force-push.
+   If the push is refused, repeat this step. If merging needed more than trivial
+   changes, have the reviewer check again.
 3. Wait for the `verify` check on the milestone's pull request. If your work
-   broke it, fix that before anything else.
+   broke it, fix that before anything else. If a newer push cancelled your check,
+   wait for the newest one.
 4. Comment on the issue: what changed, the `scripts/verify` summary, and the
-   reviewer's final verdict, unedited.
+   reviewer's final verdict, unedited. Start the comment with "Finished in
+   milestone/N". The issue closes when the milestone is merged.
 
 ## Roles
 - **Director**: talks to the human, maintains the spec and decisions, writes

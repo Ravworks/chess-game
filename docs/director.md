@@ -90,9 +90,11 @@ human's agreement. Then create one issue per task, using the headings in
 ### 5. Build
 - Have a branch made for the milestone from the latest `main`, such as
   `milestone/2`. Open a draft pull request to `main` after its first change, so
-  that GitHub checks every change from then on.
+  that GitHub checks every change from then on. The thread that makes the
+  milestone branch also opens the draft pull request, before any task starts.
 - Start one thread per issue. Give it the issue number, the milestone branch,
-  and nothing it could misread as extra scope.
+  and nothing it could misread as extra scope. Tell each worker it may push to
+  the milestone branch.
 - Finished work goes into the milestone branch without asking the human, as
   `AGENTS.md` describes. A task is finished only when the `verify` check passes
   on the milestone's pull request and the reviewer's verdict is APPROVED.
