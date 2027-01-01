@@ -14,14 +14,16 @@ The project is also a practical example of building software with AI agents,
 directed by a human.
 
 ## Status
-You can play both sides of a game by the official rules, by dragging a piece or by
-clicking it and then a square. The board marks where the piece may go, what the last
+You play White against a bot, by the official rules. Choose Random or Greedy beside the
+board, also halfway through a game: the new bot then plays on. Thinker comes next.
+
+Move by dragging a piece, or by clicking it and then a square. The board marks where the piece may go, what the last
 move was, and a king in check. A pawn that reaches the far side lets you choose a
 queen, rook, bishop or knight.
 
 Beside the board you see whose turn it is and how the game ended: by checkmate, or as
 a draw. When the rules allow you to claim a draw, a button for it appears. Other
-buttons start a new game, and turn the sounds off and on. There are no bots yet.
+buttons start a new game, and turn the sounds off and on. The game does not show the scores of the bots yet.
 `docs/spec.md` describes what will be built, and in which steps.
 
 ## Start the game

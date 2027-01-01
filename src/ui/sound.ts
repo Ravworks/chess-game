@@ -16,6 +16,7 @@ const FILES: Record<GameEvent, string | null> = {
   check: checkUrl,
   'game-end': gameEndUrl,
   'new-game': null,
+  'new-player': null,
 }
 
 export type Sound = {

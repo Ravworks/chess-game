@@ -1,5 +1,13 @@
 import type { Page } from '@playwright/test'
-import { boxOf, click, drag, expectBoard, openPosition, squareOf } from './helpers'
+import {
+  boxOf,
+  click,
+  drag,
+  expectBoard,
+  openPage,
+  openPosition,
+  squareOf,
+} from './helpers'
 import { expect, test } from './test'
 
 const ONE_MOVE_BEFORE_MATE = '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1' // a1a8
@@ -93,7 +101,7 @@ async function expectSounds(page: Page, names: string) {
 }
 
 test('a move and a capture each have a sound, by dragging and clicking', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await drag(page, 'e2', 'e4')
   await expectSounds(page, 'pick-up move')
   await click(page, 'd7')
@@ -105,7 +113,7 @@ test('a move and a capture each have a sound, by dragging and clicking', async (
 })
 
 test('picking up and putting back sound the same in every way', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await click(page, 'e2')
   await expectSounds(page, 'pick-up')
   await click(page, 'd2') // another piece of the same side
@@ -138,6 +146,21 @@ test('a move plays only its most important sound', async ({ page }) => {
   await expectSounds(page, 'pick-up game-end')
 })
 
+test('the move of a bot has the one sound that fits', async ({ page }) => {
+  // The queen takes the rook, and that is a check as well.
+  const position = '3qk3/8/8/8/8/3R4/7P/5K2 w - - 0 1'
+  await openPage(page, { opponent: 'greedy', position })
+  await drag(page, 'h2', 'h3')
+  await expectSounds(page, 'pick-up move check')
+  // A new opponent has no sound.
+  await page.getByRole('combobox', { name: 'Opponent' }).selectOption('Random')
+  await expectSounds(page, '')
+  // The king has one legal move: to take the queen, which ends the game.
+  await openPage(page, { opponent: 'random', position: 'k7/8/8/8/8/8/8/1Q5K w - - 0 1' })
+  await drag(page, 'b1', 'b7')
+  await expectSounds(page, 'pick-up check game-end')
+})
+
 test('a claimed draw sounds like the end, and a new game has no sound', async ({ page }) => {
   await openPosition(page, '4k3/8/8/8/8/8/8/R3K3 w - - 100 90')
   await click(page, 'a1')
@@ -168,7 +191,7 @@ test('a promotion sounds like any other move', async ({ page }) => {
 test('the very first action on the page is heard', async ({ page }) => {
   // Asking the page anything with `evaluate` already counts as an action on it, so
   // nothing may do that before the click.
-  await page.goto('/')
+  await openPage(page)
   await page.waitForLoadState('networkidle')
   await click(page, 'e2')
   await expect.poll(() => loudestNow(page)).toBeGreaterThan(0.05)
@@ -191,7 +214,7 @@ async function holdSounds(page: Page) {
 
 test('the first action is also heard while the sounds still load', async ({ page }) => {
   const letThrough = await holdSounds(page)
-  await page.goto('/')
+  await openPage(page)
   await click(page, 'e2')
   await click(page, 'e4') // the game does not wait
   await expectBoard(page, { e2: null, e4: 'white-pawn' }, { lastMove: 'e2 e4' })
@@ -202,7 +225,7 @@ test('the first action is also heard while the sounds still load', async ({ page
 
 test('a sound that still loads does not start after turning sound off', async ({ page }) => {
   const letThrough = await holdSounds(page)
-  await page.goto('/')
+  await openPage(page)
   await click(page, 'e2')
   await soundButton(page).click()
   letThrough()
@@ -212,7 +235,7 @@ test('a sound that still loads does not start after turning sound off', async ({
 })
 
 test('fast moves do not wait for a sound', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   // All in one go, so that no sound can end or even start in between.
   const moves = 'e2 e4 d7 d5 e4 d5 d8 d5 b1 c3 d5 e5'.split(' ')
   const points = []
@@ -237,7 +260,7 @@ test('fast moves do not wait for a sound', async ({ page }) => {
 })
 
 test('"Sound" turns all sound off and on', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   const button = soundButton(page)
   await expect(button).toHaveAttribute('aria-pressed', 'true')
   await expect(button).toHaveText('Sound: on')
@@ -288,7 +311,7 @@ test('turning sound off also silences a sound that is still playing', async ({ p
 })
 
 test('the six sounds are short, and the most frequent are the softest', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   const read = () => page.evaluate(() => window.recorder.files)
   await expect.poll(async () => Object.keys(await read()).length).toBe(6)
   const files = await read()
