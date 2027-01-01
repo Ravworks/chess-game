@@ -25,8 +25,8 @@ function think(fen: string) {
 describe('positions to check by hand', () => {
   test('does not take a protected pawn with its queen', () => {
     // White has 9 points and Black 2. After Qxd5 exd5 that is 0 against 1, and the
-    // king is too far away to take back. Any other move of the queen that keeps it safe
-    // and attacks a pawn can win one in the next move: 9 against 1.
+    // king is too far away to take back. The best moves keep the queen safe and win a
+    // pawn in the next move, whatever Black replies: 9 against 1.
     const { scores, played } = think('4k3/8/4p3/3p4/8/8/8/3QK3 w - - 0 1')
     expect(scores['d1d5']).toEqual(points(-1))
     expect(scores[played]).toEqual(points(8))
