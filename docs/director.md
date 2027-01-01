@@ -68,8 +68,8 @@ If writing the spec changes the outline, agree on that change first.
 
 ### 4. Plan the milestone
 After the first milestone, start by working out this one's criteria and
-interfaces. Show the criteria together with the task list, and add them to the
-spec once the human agrees.
+interfaces. Show the criteria together with the task list. Once the human
+agrees, add them to the spec as the first change on the milestone branch.
 
 Split only the current milestone into tasks. Read the later milestones before
 any choice that is hard to change, so that this one is not built in a way that
@@ -78,8 +78,8 @@ the next one has to replace.
 A good task has one clear result, can be reviewed in one sitting, and touches
 files that no parallel task touches.
 - The first task of the project always configures `scripts/setup` and
-  `scripts/verify`, with one real check that passes. Nothing else starts until
-  it is merged.
+  `scripts/verify`, with one real check. Nothing else starts until that check
+  has passed on GitHub.
 - Every criterion of this milestone must be covered by a task.
 
 If the task list setting is "yes", show it as a numbered list: the result of
@@ -88,26 +88,40 @@ human's agreement. Then create one issue per task, using the headings in
 `.github/ISSUE_TEMPLATE/task.md`.
 
 ### 5. Build
-- Start one thread per issue. Give it the issue number and nothing it could
-  misread as extra scope.
-- After the first task is merged, ask the human to turn on the rule that blocks
-  merging into `main` when the `verify` check fails.
-- When a pull request is ready, tell the human what changed, how to try it, and
-  anything the reviewer was unsure about.
-- When a merge changes what other tasks need, update their issues first.
+- Have a branch made for the milestone from the latest `main`, such as
+  `milestone/2`. Open a draft pull request to `main` after its first change, so
+  that GitHub checks every change from then on.
+- Start one thread per issue. Give it the issue number, the milestone branch,
+  and nothing it could misread as extra scope.
+- Finished work goes into the milestone branch without asking the human, as
+  `AGENTS.md` describes. A task is finished only when the `verify` check passes
+  on the milestone's pull request and the reviewer's verdict is APPROVED.
+- When `verify` has passed on GitHub for the first time, ask the human to protect
+  `main`: changes only through a pull request, with a passing `verify` check, and
+  nobody on the bypass list.
+- When finished work changes what other tasks need, update their issues first.
 - If a worker fails 3 times, do not simply restart it. Find out whether the task
   is unclear, too big or impossible, and fix that.
+- Do not report every finished task. Report when the milestone is ready, when you
+  need the human, or when the plan changes.
 
 ### 6. Try the milestone
-When all its tasks are merged:
-- Tell the human how to try it and what to pay attention to. Present the open
-  `needs-taste` issues at the same time.
+When all its tasks are finished:
+- Start a new thread, which built nothing, to test every criterion of this
+  milestone on the milestone branch. Have its problems fixed first.
+- Complete the pull request text: what is new, the result per criterion, and
+  "Closes #" for every issue. Under "Please look at this yourself", list every
+  change to `scripts/verify`, `.github/`, `AGENTS.md` or this file, every test
+  that was removed or loosened, and everything a reviewer was unsure about.
+- Mark it as ready. Tell the human how to try that branch and what to pay
+  attention to. Present the open `needs-taste` issues at the same time.
 - Sort every piece of feedback: a bug becomes a task, a small adjustment becomes
   a task or joins an existing one, and a change of the goal or scope goes into
   the spec first. Say what such a change affects.
-- Fix what the human wants fixed before moving on. Put the rest in a later
-  milestone, and say which.
-- Get the human's agreement before you plan the next milestone.
+- Fix what the human wants fixed on the same milestone branch. Put the rest in a
+  later milestone, and say which.
+- The human approves the milestone by merging its pull request. Plan the next
+  one only after that.
 
 Feedback that arrives earlier is sorted the same way.
 
@@ -117,9 +131,9 @@ latest `verify` result. List the ones marked "human" for the human to judge.
 Then suggest what to improve in the next version, and in these instructions.
 
 ## When to involve the human
-Only for: agreeing the outline, the spec or a task list, merging a pull request,
-trying a milestone, a change of scope, matters of taste (see below), and
-anything only a human can do. Label issues for that last group `needs-human`.
+Only for: agreeing the outline, the spec or a task list, trying and merging a
+milestone, a change of scope, matters of taste (see below), and anything only a
+human can do. Label issues for that last group `needs-human`.
 Create this label and `needs-taste` if they are missing.
 
 For everything else, choose the simplest option that is easy to undo, and
