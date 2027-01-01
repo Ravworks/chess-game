@@ -9,9 +9,20 @@ export const SIZES = [
   { width: 1920, height: 950 },
 ]
 
+/**
+ * Opens the page with these values in its address. Without an opponent, the test moves
+ * both sides.
+ */
+export async function openPage(
+  page: Page,
+  values: { opponent?: string; position?: string; seed?: string } = {},
+) {
+  await page.goto(`/?${new URLSearchParams({ opponent: 'none', ...values })}`)
+}
+
 // Opens the page with a position in FEN instead of the starting position.
 export async function openPosition(page: Page, fen: string) {
-  await page.goto(`/?position=${encodeURIComponent(fen)}`)
+  await openPage(page, { position: fen })
 }
 
 export async function boxOf(locator: Locator) {

@@ -1,27 +1,36 @@
 # Chess Game
 
-A calm chess game for one player in a desktop browser. When finished, it follows
-the official rules, and you play against bots whose logic is easy to explain:
+A calm chess game for one player in a desktop browser. It follows the official rules,
+and you play against bots whose logic is easy to explain:
 
 - **Random** plays any legal move.
 - **Greedy** takes the most valuable piece it can.
 - **Thinker** looks a few moves ahead and picks the best outcome.
 
-After each bot move, the game will show how the bot scored that move and some of
-the others it considered. You will also be able to let two bots play each other.
+After each bot move, the game shows how the bot scored that move and up to four other
+options. Later, you will also be able to let two bots play each other.
 
 The project is also a practical example of building software with AI agents,
 directed by a human.
 
 ## Status
-You can play both sides of a game by the official rules, by dragging a piece or by
-clicking it and then a square. The board marks where the piece may go, what the last
+You play White against a bot, by the official rules. Choose Random, Greedy or
+Thinker beside the board, also halfway through a game: the new bot then plays on.
+
+Move by dragging a piece, or by clicking it and then a square. The board marks where the piece may go, what the last
 move was, and a king in check. A pawn that reaches the far side lets you choose a
 queen, rook, bishop or knight.
 
 Beside the board you see whose turn it is and how the game ended: by checkmate, or as
 a draw. When the rules allow you to claim a draw, a button for it appears. Other
-buttons start a new game, and turn the sounds off and on. There are no bots yet.
+buttons start a new game, turn the sounds off and on, and hide or show the scores.
+
+The scores are below the buttons. The move the bot played is on top, and the best other
+options follow. Random shows the chance of each move, and Greedy the points it wins at
+once. Thinker shows how many points its pieces are ahead of yours after its move, your
+reply and its next move, or a checkmate it sees coming. Above them you see how many
+moves were equally good: the bot picks one of those at random.
+
 `docs/spec.md` describes what will be built, and in which steps.
 
 ## Start the game

@@ -1,0 +1,12 @@
+.written-move {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--unit));
+  white-space: nowrap;
+}
+
+.written-move .piece {
+  flex: none;
+  width: var(--written-piece-size);
+  height: var(--written-piece-size);
+}

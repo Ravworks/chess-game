@@ -4,6 +4,7 @@ import {
   click,
   drag,
   expectBoard,
+  openPage,
   openPosition,
   SIZES,
   squareOf,
@@ -61,7 +62,7 @@ async function expectEnded(page: Page, text: string, attempts: string) {
 }
 
 test('the panel says whose turn it is', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   const status = page.getByRole('status')
   await expect(status).toHaveText('White to move')
   await drag(page, 'e2', 'e4')
@@ -78,7 +79,7 @@ for (const size of SIZES) {
 
   test(`the turn is visible beside the board at ${name}`, async ({ page }) => {
     await page.setViewportSize(size)
-    await page.goto('/')
+    await openPage(page)
     const status = page.getByRole('status')
     await expect(status).toBeInViewport({ ratio: 1 })
 
@@ -92,7 +93,7 @@ for (const size of SIZES) {
 }
 
 test('a king in check is marked until the check is answered', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await expectCheck(page, null)
   await play(page, 'd2d4 e7e6 c2c4 f8b4')
   await expectCheck(page, 'e1')
@@ -127,7 +128,7 @@ test('the mark of a check stays visible beside the other marks', async ({ page }
 })
 
 test('checkmate shows that Black won', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await play(page, 'f2f3 e7e5 g2g4 d8h4')
   await expectCheck(page, 'e1')
   await expectEnded(page, 'Checkmate. Black wins.', 'e1f2 a2a3 h4e1')
@@ -183,7 +184,7 @@ for (const { name, fen, moves, text, attempts } of [
 }
 
 test('three repetitions let the player claim a draw', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await play(page, `${KNIGHTS_OUT_AND_BACK} g1f3 g8f6 f3g1`)
   await expect(claimButton(page)).toBeHidden()
   await play(page, 'f6g8')
@@ -259,7 +260,7 @@ for (const { name, fen, prepare } of [
   },
 ]) {
   test(`"New game" starts again ${name}`, async ({ page }) => {
-    await (fen ? openPosition(page, fen) : page.goto('/'))
+    await (fen ? openPosition(page, fen) : openPage(page))
     await prepare(page)
     await newGameButton(page).click()
     await expectBoard(page, {})
@@ -275,7 +276,7 @@ for (const { name, fen, prepare } of [
 }
 
 test('"New game" works by keyboard, but not by accident after a click', async ({ page }) => {
-  await page.goto('/')
+  await openPage(page)
   await newGameButton(page).click()
   await play(page, 'e2e4')
   const moved = { e2: null, e4: 'white-pawn' }
@@ -295,7 +296,7 @@ for (const size of SIZES) {
 
   test(`the panel stays beside the board at ${name}`, async ({ page }) => {
     await page.setViewportSize(size)
-    await page.goto('/')
+    await openPage(page)
     const board = page.locator('.board')
     const boardBefore = await boxOf(board)
     const newGameBefore = await boxOf(newGameButton(page))
@@ -322,7 +323,7 @@ for (const size of SIZES) {
 
     await expectLayout()
     await openPosition(page, `${ROOK_ENDGAME} 100 90`)
-    await expect(page.getByRole('button')).toHaveCount(3)
+    await expect(page.getByRole('button')).toHaveCount(4)
     await expectLayout()
     await openPosition(page, '4k3/8/8/8/8/8/8/4K3 w - - 0 1') // the longest text
     await expect(page.getByRole('status')).toHaveText('Draw. Too few pieces left to win.')

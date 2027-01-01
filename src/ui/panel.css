@@ -1,5 +1,6 @@
-/* As high as the board, and always equally wide, so that the board stays in its
-   place whatever the panel shows. Where it goes on the page is in board.css. */
+/* Always equally wide, so that the board stays in its place whatever the panel shows.
+   Where it goes on the page is in board.css. Sizes are in units of the design, so that
+   they grow with the board in a large window. */
 .panel {
   box-sizing: border-box;
   width: var(--panel-width);
@@ -20,26 +21,87 @@
 }
 
 /* "Claim draw" comes and goes, so it is the last one: the others never move, and a
-   second click on it cannot land on another button. */
-.buttons {
+   second click on it cannot land on another button. Its room is always kept, so that the
+   scores below do not move either: five rows of a line of text, the padding and the
+   border of a button, with the gaps between them. */
+.controls {
+  --row-height: calc(1lh + 2 * 7 * var(--unit) + 2 * 1px);
+  box-sizing: border-box;
+  min-height: calc(5 * var(--row-height) + 4 * 10 * var(--unit));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 16px;
+  gap: calc(10 * var(--unit));
+  margin-top: calc(16 * var(--unit));
 }
 
-.buttons button {
-  min-width: 130px;
-  padding: 7px 16px;
+.controls button,
+.controls select {
+  padding: calc(7 * var(--unit)) calc(16 * var(--unit));
   border: 1px solid var(--button-line-color);
-  border-radius: 6px;
+  border-radius: calc(6 * var(--unit));
   background: var(--button-color);
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
-.buttons button:hover {
+.controls button {
+  min-width: calc(130 * var(--unit));
+}
+
+/* The name and the list share one line, which leaves more room below. */
+.opponent {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--unit));
+  width: 100%;
+}
+
+.controls select {
+  flex: 1;
+  min-width: 0;
+  padding-inline: calc(8 * var(--unit));
+}
+
+.controls button:hover,
+.controls select:hover {
   background: var(--button-hover-color);
+}
+
+/* A low or narrow window: the buttons in pairs, which takes two rows less. "Claim draw"
+   is still the last one, and shares its row, so no room is kept for it. */
+@media (max-height: 539px), (max-width: 600px),
+  (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+  }
+
+  .controls button {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .opponent {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A narrow window: the panel is below the board, with the scores beside the buttons if
+   there is room for both. An empty column stays when the scores are hidden, so that the
+   buttons keep their place. */
+@media (max-width: 600px), (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  .panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 14px 16px;
+    width: min(100% - 2 * var(--window-margin), 640px);
+    padding-right: 0;
+  }
+
+  .panel .scores {
+    margin-top: 0;
+  }
 }
