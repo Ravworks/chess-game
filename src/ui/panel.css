@@ -20,8 +20,13 @@
 }
 
 /* "Claim draw" comes and goes, so it is the last one: the others never move, and a
-   second click on it cannot land on another button. */
+   second click on it cannot land on another button. Its room is always kept, so that the
+   scores below do not move either: five rows of a line of text, the padding and the
+   border of a button, with the gaps between them. */
 .controls {
+  --row-height: calc(1lh + 2 * 7px + 2 * 1px);
+  box-sizing: border-box;
+  min-height: calc(5 * var(--row-height) + 4 * 10px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;

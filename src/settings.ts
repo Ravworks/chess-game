@@ -64,10 +64,18 @@ export const settings = {
   labelTextSize: 14,
 
   // The panel beside the board. It always keeps this width, in pixels, so that the
-  // board does not move when the text changes.
-  panelWidth: 220,
+  // board does not move when the text changes. Wide enough for the longest score.
+  panelWidth: 276,
   panelTextColor: '#3f473d',
   panelTextSize: 18, // in pixels
+
+  // The scores of the bot, below the buttons: the height of the text in pixels, and the
+  // colour behind the move it played, which fits the squares of the last move.
+  scoresTextSize: 15,
+  playedOptionColor: '#d3e0e5',
+
+  // The height and width of the small pieces in a written move, in pixels.
+  writtenPieceSize: 22,
 
   // The buttons in the panel: the inside, the inside under the mouse, and the line
   // around them.

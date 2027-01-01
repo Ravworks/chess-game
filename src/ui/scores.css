@@ -1,0 +1,37 @@
+/* Below the controls. "Claim draw" keeps its room there when it is not on the page, see
+   panel.css, so the scores always stay in the same place. */
+.scores {
+  margin-top: 14px;
+  font-size: var(--scores-text-size);
+}
+
+.scores p,
+.scores ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scores .heading,
+.scores li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.scores li {
+  margin-top: 2px;
+  border-radius: 4px;
+}
+
+.scores li[data-played] {
+  background: var(--played-option-color);
+}
+
+/* Digits of equal width, so that the scores line up. */
+.scores [data-score] {
+  font-variant-numeric: tabular-nums;
+}

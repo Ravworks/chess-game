@@ -279,7 +279,7 @@ for (const size of SIZES) {
       opponent: 'random',
       position: `${KINGS_AND_ROOKS} w - - 100 80`,
     })
-    await expect(page.getByRole('button')).toHaveCount(3)
+    await expect(page.getByRole('button')).toHaveCount(4)
     await expect(claimButton(page)).toBeVisible()
 
     const h8 = await boxOf(squareOf(page, 'h8'))
@@ -287,7 +287,7 @@ for (const size of SIZES) {
     let lastBottom = h8.y
     for (const part of [
       statusOf(page), newGameButton(page), page.getByRole('button', { name: 'Sound' }),
-      opponentOf(page), claimButton(page),
+      opponentOf(page), page.getByRole('button', { name: 'Scores' }), claimButton(page),
     ]) {
       await expect(part).toBeInViewport({ ratio: 1 })
       const box = await boxOf(part)

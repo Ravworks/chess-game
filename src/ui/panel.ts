@@ -2,10 +2,11 @@ import { bots } from '../bots'
 import type { Color, GameState } from '../rules'
 import type { CurrentGame } from './game'
 import './panel.css'
+import { createScores } from './scores'
 import type { Sound } from './sound'
 
-// Makes the panel beside the board, which says how the game stands and has the
-// controls.
+// Makes the panel beside the board, which says how the game stands, and has the
+// controls and the scores of the bot.
 export function createPanel(game: CurrentGame, sound: Sound): HTMLElement {
   const element = document.createElement('div')
   element.className = 'panel'
@@ -13,16 +14,18 @@ export function createPanel(game: CurrentGame, sound: Sound): HTMLElement {
   const status = document.createElement('p')
   status.role = 'status' // screen readers say it aloud when it changes
 
+  const scores = createScores(game)
   const claimDraw = createButton('Claim draw', () => game.claimDraw())
   const controls = document.createElement('div')
   controls.className = 'controls'
   controls.append(
     createButton('New game', () => game.startAgain()),
-    createSoundButton(sound),
+    createSwitch('Sound', sound.isOn, (isOn) => (sound.isOn = isOn)),
     createOpponentList(game),
+    createSwitch('Scores', true, (isOn) => (scores.hidden = !isOn)),
     claimDraw, // stays the last one, see panel.css
   )
-  element.append(status, controls)
+  element.append(status, controls, scores)
 
   function show(): void {
     const { result } = game.state
@@ -56,11 +59,17 @@ function createOpponentList(game: CurrentGame): HTMLElement {
   return label
 }
 
-// The button keeps the name "Sound". Whether it is on is there to see, and screen
-// readers get it from `aria-pressed`.
-function createSoundButton(sound: Sound): HTMLButtonElement {
-  const button = createButton('Sound', () => {
-    sound.isOn = !sound.isOn
+// A button that turns something on and off. It keeps its name. Whether it is on is there
+// to see, and screen readers get it from `aria-pressed`.
+function createSwitch(
+  name: string,
+  isOnAtStart: boolean,
+  onChange: (isOn: boolean) => void,
+): HTMLButtonElement {
+  let isOn = isOnAtStart
+  const button = createButton(name, () => {
+    isOn = !isOn
+    onChange(isOn)
     show()
   })
   const onOrOff = document.createElement('span')
@@ -68,8 +77,8 @@ function createSoundButton(sound: Sound): HTMLButtonElement {
   button.append(onOrOff)
 
   function show(): void {
-    button.ariaPressed = `${sound.isOn}`
-    onOrOff.textContent = sound.isOn ? ': on' : ': off'
+    button.ariaPressed = `${isOn}`
+    onOrOff.textContent = isOn ? ': on' : ': off'
   }
   show()
   return button
