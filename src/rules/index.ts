@@ -1,3 +1,16 @@
 // Everything the rest of the game may use from the rules.
-export type { Color, Piece, PieceType, Position, Square } from './types'
+export type {
+  Color,
+  DrawClaim,
+  GameState,
+  LegalMove,
+  Move,
+  Piece,
+  PieceType,
+  Position,
+  PromotionType,
+  Result,
+  Square,
+} from './types'
+export { claimDraw, playMove, startGame } from './game'
 export { movePiece, startPosition } from './position'
