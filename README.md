@@ -14,8 +14,9 @@ The project is also a practical example of building software with AI agents,
 directed by a human.
 
 ## Status
-Nothing can be played yet. The page shows the board with one of each piece on it,
-to judge how it looks. The starting position and moving the pieces come next.
+The board opens with all pieces in their starting places. You can move any piece to
+any square, by dragging it or by clicking the piece and then the square. There are
+no turns, rules or bots yet: the rules come next.
 `docs/spec.md` describes what will be built, and in which steps.
 
 ## Start the game

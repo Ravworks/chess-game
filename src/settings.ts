@@ -8,6 +8,9 @@ export const settings = {
   lightSquareColor: '#ecebdc',
   darkSquareColor: '#8ea488',
 
+  // The square of the selected piece, or of the piece that is being dragged.
+  selectedSquareColor: '#dcc873',
+
   // The letters and numbers along the edges of the board.
   labelColor: '#5f6b5c',
 
@@ -22,6 +25,13 @@ export const settings = {
 
   // The height and width of a piece, as a part of its square. 1 fills the square.
   pieceSize: 0.92,
+
+  // How much larger a piece is while it is dragged. 1 keeps it the same.
+  draggedPieceScale: 1.1,
+
+  // How far the mouse moves with the button down before it is a drag instead of a
+  // click, in pixels. Higher forgives an unsteady click, lower picks up sooner.
+  dragStartDistance: 5,
 
   // The strip beside the board that holds the letters and numbers, in pixels.
   labelSpace: 28,

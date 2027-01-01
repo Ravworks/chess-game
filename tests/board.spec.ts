@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test'
 import { settings } from '../src/settings'
+import { START } from './start'
 import { expect, test } from './test'
 
 const files = [...'abcdefgh']
@@ -88,29 +89,13 @@ test('the letters and numbers are beside their own squares', async ({ page }) =>
   expect(settings.labelColor).not.toBe(settings.pageColor)
 })
 
-test('all 12 kinds of piece are drawn on the right squares', async ({ page }) => {
-  // The test position in src/main.ts.
-  const expected = {
-    b8: 'black-rook',
-    g8: 'black-king',
-    d7: 'black-queen',
-    g7: 'black-pawn',
-    c6: 'black-knight',
-    e6: 'black-bishop',
-    c4: 'white-bishop',
-    e4: 'white-pawn',
-    f3: 'white-knight',
-    e2: 'white-queen',
-    d1: 'white-rook',
-    g1: 'white-king',
-  }
-
+test('the page opens with all 32 pieces in their starting places', async ({ page }) => {
   // One picture on each of these squares, and none anywhere else.
-  await expect(page.locator('[data-piece]')).toHaveCount(12)
-  await expect(page.locator('[data-square] svg')).toHaveCount(12)
+  await expect(page.locator('[data-piece]')).toHaveCount(32)
+  await expect(page.locator('[data-square] svg')).toHaveCount(32)
 
   const pictures = new Set<string>()
-  for (const [name, piece] of Object.entries(expected)) {
+  for (const [name, piece] of Object.entries(START)) {
     const square = page.locator(`[data-square="${name}"]`)
     await expect(square).toHaveAttribute('data-piece', piece)
 

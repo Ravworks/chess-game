@@ -45,6 +45,14 @@ body {
   background: var(--dark-square-color);
 }
 
+.square[data-selected] {
+  background: var(--selected-square-color);
+}
+
+.square[data-piece] {
+  cursor: grab;
+}
+
 .square[data-square='a8'] {
   border-top-left-radius: var(--board-corner-radius);
 }
@@ -85,6 +93,24 @@ body {
 
 .piece svg {
   display: block;
+}
+
+/* Above the other pieces. The mouse looks through it, at the square below. */
+.piece.dragged {
+  position: relative;
+  z-index: 1;
+  scale: var(--dragged-piece-scale);
+  pointer-events: none;
+}
+
+/* A piece dragged over the edge of the window must not make the page scroll. */
+#app:has(.dragged) {
+  overflow: clip;
+}
+
+#app:has(.dragged),
+#app:has(.dragged) .square {
+  cursor: grabbing;
 }
 
 /* The pictures in pieces/ use these three colours. */
