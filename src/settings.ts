@@ -1,6 +1,12 @@
 // Every value that changes how the game looks, sounds and feels, in one place.
 // Change one, save, and the page shows it at once.
 export const settings = {
+  // The size of the window this page was designed for, in pixels. In a window that is
+  // larger in both directions, or when zoomed out, everything grows together. All sizes
+  // in pixels below are for a window up to this size.
+  designWidth: 1252,
+  designHeight: 950,
+
   // The page around the board. Keep it quiet, so that the board stands out.
   pageColor: '#f3f1ea',
 
@@ -86,6 +92,14 @@ export const settings = {
   // The least empty space between the board with its labels and the edge of the
   // window, in pixels. The board is as large as the rest of the window allows.
   windowMargin: 16,
+
+  // The least height and width of a square, in pixels. In a window too small for that,
+  // the page scrolls.
+  leastSquareSize: 24,
+
+  // The height of the panel when it is below the board in a narrow window, in pixels.
+  // The board leaves this much room for it, if it can.
+  lowPanelHeight: 212,
 
   // How round the corners of the board are, in pixels. 0 is square.
   boardCornerRadius: 4,

@@ -96,6 +96,7 @@ player's own turn. AC-24 says what the player can do during the turn of a bot.
 | AC-29 | After each bot move, a panel shows that move and up to four others, the best first, each with the score the bot used, and how many moves were equally good. A button hides and shows the panel. It is shown when the page opens. It is never over the board, and everything beside the board is visible together with the whole board without scrolling at the two sizes of AC-7. | verify |
 | AC-30 | Every bot plays complete games with either colour against every bot, itself included, without the screen. All moves are legal and every game ends. The same random seed gives the same game. | verify |
 | AC-31 | The moves of each bot make sense from its scores, the bots feel different from each other, and the pace is calm. | human |
+| AC-32 | In a window of any size from 340 by 300 pixels, and at any browser zoom that leaves that much room, the whole board can be seen at once, nothing covers anything else, and everything can be reached. In a narrow window the panel is below the board, and in a small one the page may scroll down, never sideways. In a window larger than 1252 by 950, the board and the panel grow together. Changing the size or the zoom gives the same page as opening it that way. | verify |
 
 ## Milestones
 <!-- The steps towards the end product, in order. Each one ends with something
@@ -108,7 +109,7 @@ milestone are added when it is planned. Workers build only the current one.
 | :- | :- | :- |
 | M1 **Board** (done) | A chessboard with all pieces in their starting places, where any piece can be moved to any square. There are no turns or rules yet. | AC-1 to AC-8 |
 | M2 **Rules** (done) | All the official rules, with turns, highlighted legal and last moves, promotion, check, checkmate, draws, simple sounds and a button for a new game. The player moves both sides to test them. | AC-9 to AC-21 |
-| M3 **Bots** (current) | Games against Random, Greedy or Thinker, with the scored options behind each bot move. The player has White. | AC-22 to AC-31 |
+| M3 **Bots** (current) | Games against Random, Greedy or Thinker, with the scored options behind each bot move. The player has White. | AC-22 to AC-32 |
 | M4 **Game setup** | Choosing a colour or bot against bot, with a move list and undo. | Later |
 | M5 **Planning and replay** | Drawing arrows to plan ahead, and scrolling through the last game. | Later |
 | M6 **Polish** | The finished feel, with a refined look and sound. | Later |

@@ -25,7 +25,10 @@ export function createPanel(game: CurrentGame, sound: Sound): HTMLElement {
     createSwitch('Scores', true, (isOn) => (scores.hidden = !isOn)),
     claimDraw, // stays the last one, see panel.css
   )
-  element.append(status, controls, scores)
+  // In a narrow window the scores go beside the rest, see panel.css.
+  const main = document.createElement('div')
+  main.append(status, controls)
+  element.append(main, scores)
 
   function show(): void {
     const { result } = game.state

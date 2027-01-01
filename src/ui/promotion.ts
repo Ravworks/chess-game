@@ -24,6 +24,7 @@ export function choosePromotion(
     // Doing this twice is harmless.
     function finish(choice: PromotionType | null): void {
       window.removeEventListener('resize', place)
+      window.removeEventListener('scroll', place)
       // Not with close(), which gives the focus back to the button that had it before.
       // An Enter that is held too long would then press that one, such as "New game".
       dialog.remove()
@@ -52,6 +53,7 @@ export function choosePromotion(
     dialog.addEventListener('cancel', () => finish(null)) // Escape
     dialog.addEventListener('close', () => finish(null)) // closed in any other way
     window.addEventListener('resize', place)
+    window.addEventListener('scroll', place) // in a small window
 
     document.body.append(dialog)
     place()

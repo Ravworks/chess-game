@@ -1,7 +1,7 @@
 .written-move {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: calc(4 * var(--unit));
   white-space: nowrap;
 }
 

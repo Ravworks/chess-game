@@ -1,43 +1,96 @@
 /* Where everything on the page goes. The variables without a value here, such as
-   --page-color, come from src/settings.ts. */
+   --page-color, come from src/settings.ts.
+
+   There are three layouts:
+   - The panel to the right of the board. This is the usual one.
+   - The same in a low window or when zoomed in, with the buttons in pairs.
+   - The panel below the board, in a narrow window.
+   A style sheet cannot use variables in a @media line, so the sizes where they change
+   are written out, here and in panel.css. */
+
+/* One pixel of the design. In a window larger than the design, everything grows
+   together. It never gets smaller than a real pixel, so that the text stays readable. */
+:root {
+  --unit: max(
+    1px,
+    min(100dvw / var(--design-width), 100dvh / var(--design-height))
+  );
+}
 
 body {
   margin: 0;
   background: var(--page-color);
 }
 
-/* The board in the middle of the window, and the panel to the right of it. In a
-   narrow window the board moves to the left, to keep room for the panel. */
+/* The board in the middle of the window, and the panel to the right of it. With less
+   room the board moves to the left. If the panel is higher than the window, the page
+   scrolls: "safe" keeps the top within reach. */
 #app {
+  container-type: inline-size;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(var(--panel-width), 1fr);
-  align-content: center;
-  height: 100dvh;
+  align-content: safe center;
+  min-height: 100dvh;
+  padding-block: var(--window-margin);
 }
 
+/* The board stays in view when the page scrolls to the rest of the panel. */
 .board {
   grid-column: 2;
+  position: sticky;
+  top: var(--window-margin);
+  align-self: start;
 }
 
 /* Ten columns: the numbers, the eight squares, and an empty strip as wide as the
    numbers, which keeps the squares in the middle and the panel at a distance. */
 .board {
   /* The largest whole number of pixels that fits. Parts of a pixel would leave
-     thin lines between the squares. */
-  --square-size: round(
-    down,
-    min(
-      (100dvw - 2 * var(--window-margin) - 2 * var(--label-space) -
-        var(--panel-width)) / 8,
-      (100dvh - 2 * var(--window-margin) - var(--label-space)) / 8
-    ),
-    1px
+     thin lines between the squares. 100cqw is the width of the page without the
+     scrollbar. */
+  --room-across: calc(
+    100cqw - 2 * var(--window-margin) - 2 * var(--label-space) - var(--panel-width)
+  );
+  --room-down: calc(100dvh - 2 * var(--window-margin) - var(--label-space));
+  --square-size: max(
+    var(--least-square-size),
+    round(down, min(var(--room-across) / 8, var(--room-down) / 8), 1px)
   );
   display: grid;
   grid-template-columns:
     var(--label-space) repeat(8, var(--square-size)) var(--label-space);
   grid-template-rows: repeat(8, var(--square-size)) var(--label-space);
   user-select: none;
+}
+
+/* A narrow window: the panel goes below the board. There the board leaves room for the
+   panel, unless its squares would get smaller than 48 pixels. Then the page scrolls. */
+@media (max-width: 600px), (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  #app {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 16px;
+  }
+
+  .board {
+    --room-across: calc(100cqw - 2 * var(--window-margin) - 2 * var(--label-space));
+    --room-beside-panel: calc(var(--room-down) - 16px - var(--low-panel-height));
+    --square-size: max(
+      var(--least-square-size),
+      round(
+        down,
+        min(
+          var(--room-across) / 8,
+          var(--room-down) / 8,
+          max(48px, var(--room-beside-panel) / 8)
+        ),
+        1px
+      )
+    );
+    grid-column: 1;
+    position: static;
+  }
 }
 
 .square {

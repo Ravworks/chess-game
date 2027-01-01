@@ -1,7 +1,7 @@
 /* Below the controls. "Claim draw" keeps its room there when it is not on the page, see
    panel.css, so the scores always stay in the same place. */
 .scores {
-  margin-top: 14px;
+  margin-top: calc(14 * var(--unit));
   font-size: var(--scores-text-size);
 }
 
@@ -17,14 +17,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 2px 6px;
+  gap: calc(8 * var(--unit));
+  padding: calc(2 * var(--unit)) calc(6 * var(--unit));
   white-space: nowrap;
 }
 
 .scores li {
-  margin-top: 2px;
-  border-radius: 4px;
+  margin-top: calc(2 * var(--unit));
+  border-radius: calc(4 * var(--unit));
 }
 
 .scores li[data-played] {
