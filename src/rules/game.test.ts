@@ -99,6 +99,8 @@ describe('startGame', () => {
     ['castling without a rook', '4k3/8/8/8/8/8/8/4K3 w K - 0 1'],
     ['castling without a rook for Black', '4k3/8/8/8/8/8/8/4K3 w q - 0 1'],
     ['castling with a moved king', '3k3r/8/8/8/8/8/8/4K3 b k - 0 1'],
+    ['en passant of an own pawn', '4k3/8/8/3PP3/8/8/8/4K3 w - e6 0 1'],
+    ['en passant to an occupied square', '4k3/8/4n3/3Pp3/8/8/8/4K3 w - e6 0 1'],
     ['en passant without a pawn', '4k3/8/8/3P4/8/8/8/4K3 w - e6 0 1'],
   ])('throws on %s', (_name, fen) => {
     expect(() => startGame(fen)).toThrow('Invalid FEN')
