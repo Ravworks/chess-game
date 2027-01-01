@@ -1,4 +1,4 @@
-// Every value that changes how the game looks and feels, in one place.
+// Every value that changes how the game looks, sounds and feels, in one place.
 // Change one, save, and the page shows it at once.
 export const settings = {
   // The page around the board. Keep it quiet, so that the board stands out.
@@ -81,4 +81,8 @@ export const settings = {
 
   // How round the corners of the board are, in pixels. 0 is square.
   boardCornerRadius: 4,
+
+  // How loud all sounds are. 1 plays the files in src/ui/sounds as they are, 0.5 at
+  // half of that, and 0 is silent.
+  soundVolume: 1,
 }

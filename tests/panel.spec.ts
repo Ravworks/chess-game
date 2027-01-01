@@ -322,7 +322,7 @@ for (const size of SIZES) {
 
     await expectLayout()
     await openPosition(page, `${ROOK_ENDGAME} 100 90`)
-    await expect(page.getByRole('button')).toHaveCount(2)
+    await expect(page.getByRole('button')).toHaveCount(3)
     await expectLayout()
     await openPosition(page, '4k3/8/8/8/8/8/8/4K3 w - - 0 1') // the longest text
     await expect(page.getByRole('status')).toHaveText('Draw. Too few pieces left to win.')

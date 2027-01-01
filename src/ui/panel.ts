@@ -1,10 +1,11 @@
 import type { Color, GameState } from '../rules'
 import type { CurrentGame } from './game'
 import './panel.css'
+import type { Sound } from './sound'
 
 // Makes the panel beside the board, which says how the game stands and has the
 // buttons.
-export function createPanel(game: CurrentGame): HTMLElement {
+export function createPanel(game: CurrentGame, sound: Sound): HTMLElement {
   const element = document.createElement('div')
   element.className = 'panel'
 
@@ -16,6 +17,7 @@ export function createPanel(game: CurrentGame): HTMLElement {
   buttons.className = 'buttons'
   buttons.append(
     createButton('New game', () => game.startAgain()),
+    createSoundButton(sound),
     claimDraw, // stays the last one, see panel.css
   )
   element.append(status, buttons)
@@ -29,6 +31,25 @@ export function createPanel(game: CurrentGame): HTMLElement {
   game.onEvent(show)
   show()
   return element
+}
+
+// The button keeps the name "Sound". Whether it is on is there to see, and screen
+// readers get it from `aria-pressed`.
+function createSoundButton(sound: Sound): HTMLButtonElement {
+  const button = createButton('Sound', () => {
+    sound.isOn = !sound.isOn
+    show()
+  })
+  const onOrOff = document.createElement('span')
+  onOrOff.ariaHidden = 'true'
+  button.append(onOrOff)
+
+  function show(): void {
+    button.ariaPressed = `${sound.isOn}`
+    onOrOff.textContent = sound.isOn ? ': on' : ': off'
+  }
+  show()
+  return button
 }
 
 function createButton(name: string, onClick: () => void): HTMLButtonElement {
