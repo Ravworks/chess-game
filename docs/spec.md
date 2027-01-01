@@ -89,7 +89,7 @@ player's own turn. AC-24 says what the player can do during the turn of a bot.
 | AC-22 | The player has White and the chosen bot has Black. The bot answers each move of the player with one legal move, until the game ends. | verify |
 | AC-23 | Beside the board, the player can choose Random, Greedy or Thinker, and see which one is playing. Random is chosen when the page opens. Choosing another bot continues the game, and the new bot plays from the next bot move on. "New game" keeps the chosen bot. | verify |
 | AC-24 | During the turn of a bot, the player cannot select or move a piece or claim a draw. "New game" still works, and a move the bot was about to make never appears in the new game. | verify |
-| AC-25 | A bot moves after a short, fixed pause, with the same highlights and sounds as the player. Choosing a move never holds up the page for more than a quarter of a second. | verify |
+| AC-25 | A bot moves after a short, fixed pause, with the same highlights and sounds as the player. Choosing a move does not noticeably hold up the page: at most a quarter of a second in each of a few fixed busy positions, one of them with several queens on each side. | verify |
 | AC-26 | Random can play every legal move, each with the same chance. | verify |
 | AC-27 | Greedy plays a move that wins the most points at once, by a capture, including en passant, a promotion, or both. | verify |
 | AC-28 | Thinker plays a move with the best score three single moves ahead, as D-9 and D-15 describe. If it can give checkmate at once, it does. | verify |
@@ -308,8 +308,9 @@ type BotName = 'random' | 'greedy' | 'thinker'
 
 type Score =
   | { kind: 'chance'; oneIn: number }  // Random: the number of legal moves
-  // Greedy: the points this move wins. Thinker: its points minus those of the other
-  // side, three single moves ahead. A draw is 0.
+  // Greedy: the points this move wins. Thinker: the value of all its pieces on the
+  // board minus that of all pieces of the other side, as they stand after the three
+  // single moves, if both sides play their best. Not what was won on the way.
   | { kind: 'points'; points: number }
   // Thinker only. After how many single moves the game ends, counting this one as 1.
   | { kind: 'checkmate'; winner: Color; after: number }
@@ -324,7 +325,6 @@ type BotChoice = {
 type Bot = {
   readonly name: BotName
   readonly label: string // 'Random', as the player sees it
-  readonly idea: string  // its rule in one short sentence, for the player
   // `random` gives numbers from 0 up to but not including 1, like Math.random.
   // Throws if the game has ended.
   choose(state: GameState, random: () => number): BotChoice
@@ -339,7 +339,9 @@ createRandom(seed: number): () => number
 The order of the scores, from the best: the bot gives checkmate, sooner before later;
 points, from high to low; the bot is checkmated. Moves with the same score are in
 random order, each order with the same chance, so the bot and the panel use the same
-list. Every score is exact: a bot may skip work only if that changes no score.
+list. For Thinker, a draw that ends the game within the three moves is 0 points: a side
+that is a queen behind prefers a stalemate (0) to a quiet move (−9). Every score is
+exact: a bot may skip work only if that changes no score.
 
 **The players.** `src/ui/game.ts` knows who plays each side, so that M4 only has to let
 the player choose it.
@@ -385,12 +387,15 @@ letBotsPlay(game: CurrentGame, random: () => number): void
 
 **What the page tests use.** New are:
 
-- A `<select>` with the name "Opponent", with the labels of the bots
+- A `<select>` with the name "Opponent", with the labels of the bots. Without a bot,
+  nothing in it is selected.
 - A button "Scores" with `aria-pressed`, which is `true` when the panel is shown
 - The panel, an element with the role `region` and the name "Bot scores". It is on the
   page, and empty of moves, before the first bot move.
 - In it, `data-option="g8f6"` on each move, or `data-option="a2a1-queen"` for a
-  promotion, in the order of the bot, and `data-played="true"` on the one it played
+  promotion, in the order of the bot. How a move is written for the player is a matter of
+  taste: M3 uses a temporary form, and the move list of M4 will use the one chosen.
+- In it, `data-played="true"` on the move the bot played
 - The text of a score, in an element with `data-score` inside its move: "1 in 20" for a
   chance, "+3", "0" or "−3" for points, and for a checkmate "Checkmate" (after 1),
   "Checkmate in 2" (after 3) or "Gets checkmated" (by the other side)

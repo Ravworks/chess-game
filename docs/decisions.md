@@ -190,7 +190,7 @@ What has been settled, and why. Newest first.
 
 ## D-5: Use chess.js for the rules
 - **Date:** 2026-12-31
-- **Decided by:** director, confirmed by the human on 2027-01-01
+- **Decided by:** director, confirmed by the human on 2027-01-01. D-16 adds to it.
 - **Why:** Playing without rule errors is a main measure of success, and this
   small, free library (BSD-2-Clause) is widely used for exactly this. It stays
   behind our own `src/rules`, so it can be replaced without touching the rest.
