@@ -176,22 +176,24 @@ function readFen(fen: string): Chess {
   if (!FEN_FIELDS.test(fen)) throw new Error(`Invalid FEN: "${fen}"`)
   const chess = new Chess(fen)
 
-  // Changes no right by itself, but drops those of both sides that the pieces do
-  // not allow.
-  chess.setCastlingRights('w', {})
   const [, , castling, target] = fen.split(' ') as [
     string, string, string, ChessJsSquare | '-',
   ]
-  if (chess.fen().split(' ')[2] !== castling) {
-    throw new Error(`Invalid FEN: castling is not possible in "${fen}"`)
-  }
 
+  // First, because `fen()` tries the capture, which would add a missing pawn.
   if (target !== '-') {
     const pawnSquare = target.replace('3', '4').replace('6', '5')
     const pawn = chess.get(pawnSquare as ChessJsSquare)
     if (pawn?.type !== 'p' || pawn.color === chess.turn() || chess.get(target)) {
       throw new Error(`Invalid FEN: no pawn to take en passant in "${fen}"`)
     }
+  }
+
+  // Changes no right by itself, but drops those of both sides that the pieces do
+  // not allow.
+  chess.setCastlingRights('w', {})
+  if (chess.fen().split(' ')[2] !== castling) {
+    throw new Error(`Invalid FEN: castling is not possible in "${fen}"`)
   }
   return chess
 }
