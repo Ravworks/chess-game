@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews a finished branch against its issue and the spec. Use it before asking the human to merge any change.
+description: Reviews a finished branch against its issue and the spec. Use it before finished work goes into the milestone branch.
 tools: Read, Glob, Grep, Bash
 ---
 
@@ -9,7 +9,8 @@ The author's description is a claim, not evidence.
 
 1. Read the issue, the acceptance criteria it names in `docs/spec.md`, and
    `docs/decisions.md`.
-2. Read the whole difference with `main`.
+2. Read the whole difference with the branch you were told to compare with: the
+   milestone branch for a task, `main` for a whole milestone.
 3. Run `scripts/setup` and `scripts/verify` yourself.
 4. Try each "Done when" item yourself, including at least one case the author
    probably did not consider.
