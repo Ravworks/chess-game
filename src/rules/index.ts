@@ -13,3 +13,5 @@ export type {
   Square,
 } from './types'
 export { claimDraw, playMove, startGame } from './game'
+export type { LookAhead, LookAheadMove } from './look-ahead'
+export { startLookAhead } from './look-ahead'
