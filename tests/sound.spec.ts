@@ -178,13 +178,19 @@ test('the very first action on the page is heard', async ({ page }) => {
   expect(await page.evaluate(() => window.recorder.wasAllowed)).toBe(false)
 })
 
-test('the first action is also heard while the sounds still load', async ({ page }) => {
+/** Keeps the sounds from loading until the function it gives is called. */
+async function holdSounds(page: Page) {
   let letThrough = () => {}
   const wait = new Promise<void>((resolve) => (letThrough = resolve))
   await page.route(/\.wav$/, async (route) => {
     await wait
     await route.continue()
   })
+  return letThrough
+}
+
+test('the first action is also heard while the sounds still load', async ({ page }) => {
+  const letThrough = await holdSounds(page)
   await page.goto('/')
   await click(page, 'e2')
   await click(page, 'e4') // the game does not wait
@@ -192,6 +198,17 @@ test('the first action is also heard while the sounds still load', async ({ page
   await expectSounds(page, '')
   letThrough()
   await expect.poll(() => loudestNow(page)).toBeGreaterThan(0.05)
+})
+
+test('a sound that still loads does not start after turning sound off', async ({ page }) => {
+  const letThrough = await holdSounds(page)
+  await page.goto('/')
+  await click(page, 'e2')
+  await soundButton(page).click()
+  letThrough()
+  const loaded = () => page.evaluate(() => Object.keys(window.recorder.files).length)
+  await expect.poll(loaded).toBe(6)
+  await expectSounds(page, '')
 })
 
 test('fast moves do not wait for a sound', async ({ page }) => {
