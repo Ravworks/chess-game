@@ -14,8 +14,9 @@ The project is also a practical example of building software with AI agents,
 directed by a human.
 
 ## Status
-Nothing can be played yet. The page opens, but it is still empty: the board comes
-next. `docs/spec.md` describes what will be built, and in which steps.
+Nothing can be played yet. The page shows the board with one of each piece on it,
+to judge how it looks. The starting position and moving the pieces come next.
+`docs/spec.md` describes what will be built, and in which steps.
 
 ## Start the game
 You need [Node.js](https://nodejs.org) 22.13 or newer. In a terminal, in the
@@ -40,7 +41,19 @@ These need Bash, which Linux and macOS have. On Windows, use Git Bash.
 - `docs/profile.md`: how this type of project is built and checked
 - `docs/director.md`: how the work is planned and assigned
 - `AGENTS.md`: the rules every agent follows
-- `src/`: the game, with its rules in `src/rules`. Tests that need no browser sit
-  next to the code, as `*.test.ts`.
+- `src/`: the game, with its rules in `src/rules` and what you see in `src/ui`.
+  Tests that need no browser sit next to the code, as `*.test.ts`.
+- `src/settings.ts`: the colours and sizes, to change how the game looks
 - `tests/`: tests of the real page in a browser, as `*.spec.ts`
 - `scripts/`: installing the project and checking that it works
+
+## Pieces
+The pictures in `src/ui/pieces` are the
+[standard chess pieces of Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard),
+drawn by Colin M.L. Burnett (Cburnett). They come from there by way of the library
+[python-chess](https://pypi.org/project/chess/) 2.1.0. For this game, their fixed
+colours were replaced by the ones in `src/settings.ts`.
+
+The author offers them under several licences. This project uses the BSD 3-Clause
+licence, which allows free reuse as long as the copyright notice and the licence
+stay with them. Both are in `src/ui/pieces/LICENSE.txt`.
