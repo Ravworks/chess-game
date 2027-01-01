@@ -196,6 +196,20 @@ test('the keyboard can choose, and cannot leave the choice', async ({ page }) =>
   })
 })
 
+test('holding Enter too long presses no other button', async ({ page }) => {
+  const { fen, pieces } = WHITE
+  await openPosition(page, fen)
+  await page.getByRole('button', { name: 'New game' }).focus()
+  await drag(page, 'e7', 'e8')
+  await page.keyboard.down('Enter')
+  await page.keyboard.down('Enter') // what a held key sends
+  await page.keyboard.up('Enter')
+  await expectPieces(page, {
+    pieces: promoted(pieces, 'e7', 'e8', 'white-queen'),
+    lastMove: 'e7 e8',
+  })
+})
+
 test('only the choice of the mouse or the keyboard is marked', async ({ page }) => {
   await openPosition(page, WHITE.fen)
   await drag(page, 'e7', 'e8')
