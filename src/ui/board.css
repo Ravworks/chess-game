@@ -6,21 +6,29 @@ body {
   background: var(--page-color);
 }
 
+/* The board in the middle of the window, and the panel to the right of it. In a
+   narrow window the board moves to the left, to keep room for the panel. */
 #app {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(var(--panel-width), 1fr);
+  align-content: center;
   height: 100dvh;
 }
 
+.board {
+  grid-column: 2;
+}
+
 /* Ten columns: the numbers, the eight squares, and an empty strip as wide as the
-   numbers, which keeps the squares in the middle of the window. */
+   numbers, which keeps the squares in the middle and the panel at a distance. */
 .board {
   /* The largest whole number of pixels that fits. Parts of a pixel would leave
      thin lines between the squares. */
   --square-size: round(
     down,
     min(
-      (100dvw - 2 * var(--window-margin) - 2 * var(--label-space)) / 8,
+      (100dvw - 2 * var(--window-margin) - 2 * var(--label-space) -
+        var(--panel-width)) / 8,
       (100dvh - 2 * var(--window-margin) - var(--label-space)) / 8
     ),
     1px
@@ -38,18 +46,51 @@ body {
 }
 
 .square.light {
-  background: var(--light-square-color);
+  background-color: var(--light-square-color);
 }
 
 .square.dark {
-  background: var(--dark-square-color);
+  background-color: var(--dark-square-color);
+}
+
+.square[data-last-move] {
+  background-color: var(--last-move-square-color);
 }
 
 .square[data-selected] {
-  background: var(--selected-square-color);
+  background-color: var(--selected-square-color);
 }
 
-.square[data-piece] {
+/* A shadow inside the square, because the king can be selected as well. The colour of
+   that mark stays visible in the middle. */
+.square[data-check] {
+  box-shadow: inset 0 0 calc(var(--square-size) * var(--check-blur))
+    calc(var(--square-size) * var(--check-size)) var(--check-color);
+}
+
+/* These marks are pictures on top of the colour of the square, because a square can
+   be one of the last move as well. */
+.square[data-legal='move'] {
+  background-image: radial-gradient(
+    circle closest-side,
+    var(--legal-move-color) calc(var(--legal-move-size) - 1px),
+    transparent var(--legal-move-size)
+  );
+}
+
+.square[data-legal='capture'] {
+  background-image: radial-gradient(
+    circle closest-side,
+    transparent calc(var(--capture-free-size) - 1px),
+    var(--capture-color) var(--capture-free-size)
+  );
+}
+
+.square[data-legal] {
+  cursor: pointer;
+}
+
+.square.movable {
   cursor: grab;
 }
 

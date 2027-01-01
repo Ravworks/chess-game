@@ -1,4 +1,4 @@
-// Every value that changes how the game looks and feels, in one place.
+// Every value that changes how the game looks, sounds and feels, in one place.
 // Change one, save, and the page shows it at once.
 export const settings = {
   // The page around the board. Keep it quiet, so that the board stands out.
@@ -10,6 +10,30 @@ export const settings = {
 
   // The square of the selected piece, or of the piece that is being dragged.
   selectedSquareColor: '#dcc873',
+
+  // The two squares of the last move: where the piece came from and where it went.
+  lastMoveSquareColor: '#a9c3cf',
+
+  // The dot on an empty square where the selected piece may go.
+  legalMoveColor: '#48624e',
+
+  // The width of that dot, as a part of its square.
+  legalMoveSize: 0.28,
+
+  // The corners of a square where the selected piece may capture.
+  captureColor: '#c4694f',
+
+  // How much of the square stays free of those corners, as the width of a circle in
+  // the middle. 1 touches the edges of the square, higher leaves smaller corners.
+  captureFreeSize: 1.06,
+
+  // The glow along the edges of the square of a king in check.
+  checkColor: '#c2402f',
+
+  // How far that glow is solid from the edge, and how wide it then fades out on both
+  // sides of that line, as parts of a square.
+  checkSize: 0.08,
+  checkBlur: 0.3,
 
   // The letters and numbers along the edges of the board.
   labelColor: '#5f6b5c',
@@ -39,10 +63,26 @@ export const settings = {
   // The height of the letters and numbers, in pixels.
   labelTextSize: 14,
 
+  // The panel beside the board. It always keeps this width, in pixels, so that the
+  // board does not move when the text changes.
+  panelWidth: 220,
+  panelTextColor: '#3f473d',
+  panelTextSize: 18, // in pixels
+
+  // The buttons in the panel: the inside, the inside under the mouse, and the line
+  // around them.
+  buttonColor: '#faf9f4',
+  buttonHoverColor: '#e4e8dc',
+  buttonLineColor: '#a9b5a2',
+
   // The least empty space between the board with its labels and the edge of the
   // window, in pixels. The board is as large as the rest of the window allows.
   windowMargin: 16,
 
   // How round the corners of the board are, in pixels. 0 is square.
   boardCornerRadius: 4,
+
+  // How loud all sounds are. 1 plays the files in src/ui/sounds as they are, 0.5 at
+  // half of that, and 0 is silent.
+  soundVolume: 1,
 }

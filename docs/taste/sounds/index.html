@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess sound sets</title>
+    <meta
+      name="claude:search"
+      content="A listening page that compares three sets of six short sounds for a chess game: wood, bells and drops. Each button plays one sound, and one button per set plays a short stretch of a game. Green and cream, like a chessboard."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; min-width: 0; }
+      body {
+        margin: 0;
+        background: #8ea488;
+        color: #1d1f1d;
+        font: 17px/1.5 system-ui, sans-serif;
+      }
+      main { max-width: 1000px; margin: auto; padding: clamp(20px, 4vw, 48px) 16px; }
+      h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); line-height: 1.05; }
+      main > p { max-width: 62ch; margin: 12px 0 24px; }
+      #sets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 16px;
+      }
+      section { padding: 20px; border-radius: 4px; background: #f3f1ea; }
+      h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+      section p { min-height: 4lh; margin: 6px 0 14px; font-size: 16px; }
+      button {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 8px;
+        padding: 8px 14px;
+        border: 1px solid #a9b5a2;
+        border-radius: 6px;
+        background: #faf9f4;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      button:hover { background: #e4e8dc; }
+      button:focus-visible { outline: 3px solid #1d1f1d; outline-offset: 2px; }
+      button.playing { background: #dcc873; }
+      button.game { margin-bottom: 18px; background: #363a37; color: #fffefa; }
+      button.game.playing { background: #dcc873; color: #1d1f1d; }
+      #problem { font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Three sets of sounds</h1>
+      <p>
+        Start with “Play a few moves” in each set, at the volume you normally use. Picking
+        up and putting back are the softest on purpose, because you hear them most.
+      </p>
+      <p id="problem" role="alert" hidden></p>
+      <div id="sets"></div>
+    </main>
+    <script>
+      {
+        const SETS = [
+          ['a-wood', 'A: Wood', 'Soft knocks, like pieces on a wooden board. Check and the end add a few warm notes. In the game now.'],
+          ['b-bells', 'B: Bells', 'Small, clear notes that ring on a little. More musical, and further from a real board.'],
+          ['c-drops', 'C: Drops', 'Round, low plops that slide in pitch. The most playful and the most like an app.'],
+        ]
+        const SOUNDS = [
+          ['pick-up', 'Pick up'],
+          ['put-back', 'Put back'],
+          ['move', 'Move'],
+          ['capture', 'Capture'],
+          ['check', 'Check'],
+          ['game-end', 'End of the game'],
+        ]
+        // Each sound of the short game, and how long to wait after it, in milliseconds.
+        const GAME = [
+          ['pick-up', 500], ['move', 1000], ['pick-up', 450], ['move', 1000],
+          ['pick-up', 700], ['put-back', 600], ['pick-up', 450], ['capture', 1200],
+          ['pick-up', 500], ['check', 1500], ['pick-up', 450], ['move', 1000],
+          ['pick-up', 500], ['game-end', 1000],
+        ]
+        const problem = document.querySelector('#problem')
+        let timer
+        let stop = () => {}
+
+        function play(set, name) {
+          new Audio(`${set}/${name}.wav`).play().catch((error) => {
+            problem.textContent = `This sound could not be played: ${error.message}`
+            problem.hidden = false
+          })
+        }
+
+        function addButton(section, text, onClick) {
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.textContent = text
+          button.addEventListener('click', () => onClick(button))
+          section.append(button)
+          return button
+        }
+
+        function playGame(set, button) {
+          const wasPlaying = button.classList.contains('playing')
+          stop()
+          if (wasPlaying) return
+          button.classList.add('playing')
+          button.textContent = 'Stop'
+          stop = () => {
+            clearTimeout(timer)
+            button.classList.remove('playing')
+            button.textContent = 'Play a few moves'
+            stop = () => {}
+          }
+          const next = (i) => {
+            if (i === GAME.length) return stop()
+            const [name, wait] = GAME[i]
+            play(set, name)
+            timer = setTimeout(next, wait, i + 1)
+          }
+          next(0)
+        }
+
+        for (const [set, title, text] of SETS) {
+          const section = document.createElement('section')
+          const heading = document.createElement('h2')
+          heading.textContent = title
+          const about = document.createElement('p')
+          about.textContent = text
+          section.append(heading, about)
+          addButton(section, 'Play a few moves', (button) => playGame(set, button)).classList.add('game')
+          for (const [name, label] of SOUNDS) {
+            addButton(section, label, () => {
+              stop()
+              play(set, name)
+            })
+          }
+          document.querySelector('#sets').append(section)
+        }
+      }
+    </script>
+  </body>
+</html>

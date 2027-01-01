@@ -1,0 +1,49 @@
+/* The choice of a piece when a pawn reaches the far side: a column as wide as one
+   square, over the board. promotion.ts sets its place and --choice-size. */
+.promotion {
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--choice-size);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--board-corner-radius);
+  background: var(--page-color);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+  user-select: none;
+}
+
+/* Only while it is open, because a closed dialog must stay hidden. */
+.promotion[open] {
+  display: flex;
+}
+
+/* The first choice is always on the square of the pawn. */
+.promotion.upwards {
+  flex-direction: column-reverse;
+}
+
+/* Quiets the rest of the page, which does not respond now. */
+.promotion::backdrop {
+  background: color-mix(in srgb, var(--page-color) 50%, transparent);
+}
+
+.promotion button {
+  display: grid;
+  place-items: center;
+  width: var(--choice-size);
+  height: var(--choice-size);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* The choice under the mouse, or the one that Enter takes. */
+.promotion button:focus {
+  outline: none;
+  background: var(--selected-square-color);
+}

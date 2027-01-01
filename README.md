@@ -14,9 +14,14 @@ The project is also a practical example of building software with AI agents,
 directed by a human.
 
 ## Status
-The board opens with all pieces in their starting places. You can move any piece to
-any square, by dragging it or by clicking the piece and then the square. There are
-no turns, rules or bots yet: the rules come next.
+You can play both sides of a game by the official rules, by dragging a piece or by
+clicking it and then a square. The board marks where the piece may go, what the last
+move was, and a king in check. A pawn that reaches the far side lets you choose a
+queen, rook, bishop or knight.
+
+Beside the board you see whose turn it is and how the game ended: by checkmate, or as
+a draw. When the rules allow you to claim a draw, a button for it appears. Other
+buttons start a new game, and turn the sounds off and on. There are no bots yet.
 `docs/spec.md` describes what will be built, and in which steps.
 
 ## Start the game
@@ -44,9 +49,17 @@ These need Bash, which Linux and macOS have. On Windows, use Git Bash.
 - `AGENTS.md`: the rules every agent follows
 - `src/`: the game, with its rules in `src/rules` and what you see in `src/ui`.
   Tests that need no browser sit next to the code, as `*.test.ts`.
-- `src/settings.ts`: the colours and sizes, to change how the game looks
+- `src/settings.ts`: the colours, sizes and volume, to change how the game looks and
+  sounds
 - `tests/`: tests of the real page in a browser, as `*.spec.ts`
 - `scripts/`: installing the project and checking that it works
+
+## Sounds
+All six sounds were made for this project: `pick-up.wav`, `put-back.wav`, `move.wav`,
+`capture.wav`, `check.wav` and `game-end.wav`, in `src/ui/sounds`. The script
+`make-sounds.mjs` in that folder calculates them, without recordings or work of others.
+You may use them freely, without conditions, under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Pieces
 The pictures in `src/ui/pieces` are the

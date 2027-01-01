@@ -20,6 +20,46 @@ What has been settled, and why. Newest first.
 
 -->
 
+## D-14: Which sounds there are
+- **Date:** 2027-01-01
+- **Decided by:** human
+- **Why:** A move, a capture, a check and the end of the game each have a sound. The
+  human also wants to hear it when a piece is picked up to see where it may go, and
+  when it is released again. One move plays only its most important sound, and all
+  sound can be switched off, to keep the game calm.
+- **Rejected:** Sounds for moves only: quieter, but looking at a piece's moves would
+  give no response.
+- **Reconsider if:** the sounds become tiring in a long game.
+
+## D-13: Pieces do not slide, the last move is highlighted
+- **Date:** 2027-01-01
+- **Decided by:** human
+- **Why:** The human does not need sliding pieces. Highlighting the square a piece
+  came from and the one it went to shows the same thing, and keeps showing it after
+  the move. Apply this to every move that appears on the board, so also to bots,
+  undo and the replay.
+- **Rejected:** Pieces that slide to their new square, as first planned for M2.
+- **Reconsider if:** the moves of a bot are hard to follow.
+
+## D-12: The selected square turns yellow
+- **Date:** 2027-01-01
+- **Decided by:** human, who said that M1 "looks good as is for now" (#10)
+- **Why:** It is clear at a glance, stays flat and calm, and also shows where a
+  dragged piece came from. Prefer a coloured square for similar marks too.
+- **Rejected:** A ring inside the square: busier. A lifted piece with a shadow:
+  easier to overlook. Pictures of all three are in `docs/taste/selected-piece`.
+- **Reconsider if:** it is hard to tell apart from the marks that M2 adds, or the
+  look is refined in M6.
+
+## D-11: A soft green and cream board
+- **Date:** 2027-01-01
+- **Decided by:** human, who said that M1 "looks good as is for now" (#8)
+- **Why:** It is calm without looking old-fashioned, and both colours of piece stand
+  out on both kinds of square. New colours must fit this one.
+- **Rejected:** Brown wood: the most familiar. Blue-grey on a dark page: black pieces
+  stand out less. Pictures of all three are in `docs/taste/board-look`.
+- **Reconsider if:** the look is refined in M6.
+
 ## D-10: Details of game setup, arrows and replay
 - **Status:** to be confirmed when M4 and M5 are planned
 - **Date:** 2026-12-31
@@ -89,9 +129,8 @@ What has been settled, and why. Newest first.
 - **Reconsider if:** the game needs online play or accounts.
 
 ## D-5: Use chess.js for the rules
-- **Status:** to be confirmed when M2 is planned
 - **Date:** 2026-12-31
-- **Decided by:** director
+- **Decided by:** director, confirmed by the human on 2027-01-01
 - **Why:** Playing without rule errors is a main measure of success, and this
   small, free library (BSD-2-Clause) is widely used for exactly this. It stays
   behind our own `src/rules`, so it can be replaced without touching the rest.
@@ -102,13 +141,15 @@ What has been settled, and why. Newest first.
 - **Watch out:** `moves({ verbose: true })` made the same kind of search
   several times slower, so do not use it inside Thinker's search. The library treats
   three repetitions and 50 moves as the end of the game. Our rules do not (D-4),
-  so do not use its `isGameOver()` or `isDraw()`.
+  so do not use its `isGameOver()` or `isDraw()`. Its `isThreefoldRepetition()`
+  (version 1.4.0) misses a repetition when a pawn next to the last move cannot take
+  en passant because it is pinned. The first four fields of its `fen()` are right
+  there, so count positions by those.
 - **Reconsider if:** Thinker is too slow, or should look further ahead.
 
 ## D-4: Draws follow the official rules, with a claim button
-- **Status:** to be confirmed when M2 is planned
 - **Date:** 2026-12-31
-- **Decided by:** director
+- **Decided by:** director, confirmed by the human on 2027-01-01
 - **Why:** The human asked for the official rules. There, three repetitions or
   50 moves without a capture or pawn move only give a player the right to claim
   a draw. The game ends by itself at five repetitions or 75 moves. Bots do not

@@ -1,56 +1,76 @@
-import { movePiece } from '../rules'
-import type { Position, Square } from '../rules'
+import type { Move, Square } from '../rules'
 import { settings } from '../settings'
 import type { Board } from './board'
+import type { CurrentGame } from './game'
+import { choosePromotion } from './promotion'
 
 // The mouse button that is down, and where it went down.
 type Press = {
   square: Square
   x: number
   y: number
-  selectedBefore: Square | null // the selection when the button went down
+  wasSelected: boolean // the piece here was already selected before this press
   hasMoved: boolean // too far to still be a click
 }
 
-// Shows the position, and lets the player move its pieces by dragging or clicking.
-export function letPlayerMove(board: Board, start: Position): void {
-  let position = start
-  let selected: Square | null = null
+// Shows the game on the board, and lets the player move by dragging or clicking.
+export function letPlayerMove(board: Board, game: CurrentGame): void {
   let press: Press | null = null
 
-  function select(square: Square | null): void {
-    selected = square
-    board.select(square)
+  // Drawing again also puts a dragged piece down.
+  function draw(): void {
+    board.show(game.state, game.selected)
   }
 
-  // Ends a move, a drag or a selection. Redrawing also puts a dragged piece down.
-  function finish(next: Position): void {
-    position = next
+  // Pressing a piece of the side to move selects it, so then the mouse holds it.
+  function isHolding(press: Press): boolean {
+    return game.selected === press.square
+  }
+
+  // For when the browser missed the end of a press.
+  function cancelPress(): void {
     press = null
-    select(null)
-    board.show(position)
+    game.putBack()
   }
 
   // Lets the pressed piece follow the mouse, once it is clear that this is a drag.
   function follow(press: Press, { clientX, clientY }: MouseEvent): void {
     const distance = Math.hypot(clientX - press.x, clientY - press.y)
     if (distance >= settings.dragStartDistance) press.hasMoved = true
-    if (!press.hasMoved || !position.has(press.square)) return
-    if (selected !== press.square) select(press.square)
-    board.drag(press.square, clientX, clientY)
+    if (press.hasMoved && isHolding(press)) board.drag(press.square, clientX, clientY)
+  }
+
+  // Plays the move of the selected piece, or puts it back if it may not go there.
+  function moveTo(from: Square, to: Square | null): void {
+    const move = game.state.legalMoves.find(
+      (legal) => legal.from === from && legal.to === to,
+    )
+    if (!move) game.putBack()
+    else if (move.promotion) void promote(move)
+    else game.play(move)
+  }
+
+  async function promote({ from, to }: Move): Promise<void> {
+    const before = game.state
+    draw() // the pawn waits on its old square
+    const promotion = await choosePromotion(before.turn, to)
+    if (game.state !== before) return // the game went on without this choice
+    if (promotion) game.play({ from, to, promotion })
+    else game.putBack()
   }
 
   board.element.addEventListener('mousedown', (event) => {
     if (event.button !== 0) return
     event.preventDefault() // no selecting of text
-    if (press) finish(position) // the browser missed the end of the last press
+    if (press) cancelPress()
 
     const { clientX: x, clientY: y } = event
     const square = board.squareAt(x, y)
     if (!square) return
-    press = { square, x, y, selectedBefore: selected, hasMoved: false }
-    // Mark the piece at once, instead of when the button comes up.
-    if (!selected && position.has(square)) select(square)
+    const wasSelected = game.selected === square
+    // Select the piece at once, instead of when the button comes up.
+    game.pickUp(square)
+    press = { square, x, y, wasSelected, hasMoved: false }
   })
 
   // On the window, because a drag can leave the board and even the browser.
@@ -58,26 +78,25 @@ export function letPlayerMove(board: Board, start: Position): void {
     if (!press) return
     const isLeftButtonDown = (event.buttons & 1) === 1
     if (isLeftButtonDown) follow(press, event)
-    else finish(position) // the browser missed the end of this press
+    else cancelPress()
   })
 
   window.addEventListener('mouseup', (event) => {
     if (event.button !== 0 || !press) return
     follow(press, event)
-    const { square, selectedBefore, hasMoved } = press
-    const target = board.squareAt(event.clientX, event.clientY)
+    const ended = press
     press = null
+    const target = board.squareAt(event.clientX, event.clientY)
 
-    if (hasMoved && position.has(square)) {
-      // A drag. Outside the board there is no target, and the piece goes back.
-      finish(target ? movePiece(position, square, target) : position)
-    } else if (hasMoved && target !== square) {
-      // Pressed an empty square and slid off it: not a click.
-    } else if (selectedBefore) {
-      // The second click. On the selected piece itself, it only cancels.
-      finish(movePiece(position, selectedBefore, square))
+    if (isHolding(ended)) {
+      // A drag ends here. Outside the board there is no target, and the piece goes
+      // back. A click only cancels if the piece was already selected.
+      if (ended.hasMoved) moveTo(ended.square, target)
+      else if (ended.wasSelected) game.putBack()
+    } else if (game.selected && (!ended.hasMoved || target === ended.square)) {
+      moveTo(game.selected, ended.square) // the second click
     }
-    // Otherwise it was the first click, and pressing already selected the piece.
+    // Otherwise nothing was selected, or the mouse slid off the square: not a click.
   })
 
   // The right button would open a menu over a piece that is being dragged.
@@ -85,5 +104,10 @@ export function letPlayerMove(board: Board, start: Position): void {
     if (press) event.preventDefault()
   })
 
-  finish(start)
+  game.onEvent((event) => {
+    // A new game or a claimed draw can come while the mouse holds a piece.
+    if (event !== 'pick-up') press = null
+    draw()
+  })
+  draw()
 }

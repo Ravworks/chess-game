@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test'
 import { settings } from '../src/settings'
+import { boxOf, SIZES } from './helpers'
 import { START } from './start'
 import { expect, test } from './test'
 
@@ -10,12 +11,6 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle('Chess Game')
 })
-
-async function boxOf(locator: Locator) {
-  const box = await locator.boundingBox()
-  if (!box) throw new Error(`Not on the page: ${locator}`)
-  return box
-}
 
 // How light the background is, from 0 (black) to 765 (white).
 function lightness(square: Locator): Promise<number> {
@@ -115,10 +110,7 @@ test('the page opens with all 32 pieces in their starting places', async ({ page
   expect(pictures.size, 'different pictures').toBe(12)
 })
 
-for (const size of [
-  { width: 1280, height: 600 },
-  { width: 1920, height: 950 },
-]) {
+for (const size of SIZES) {
   const name = `${size.width}x${size.height}`
 
   test(`the whole board is visible without scrolling at ${name}`, async ({ page }) => {
