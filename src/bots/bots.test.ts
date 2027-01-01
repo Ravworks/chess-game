@@ -63,11 +63,14 @@ describe.each(bots)('$label', (bot) => {
 describe('Random', () => {
   const random = findBot('random')
 
-  test('gives every move the same chance', () => {
-    const choice = random.choose(startGame(), createRandom(1))
-    expect(choice.equallyGood).toBe(20)
+  test.each([
+    ['the start', undefined, 20],
+    ['a busy position', BUSY, 48],
+  ])('gives every move the same chance, from %s', (_name, fen, count) => {
+    const choice = random.choose(startGame(fen), createRandom(1))
+    expect(choice.equallyGood).toBe(count)
     for (const { score } of choice.options) {
-      expect(score).toEqual({ kind: 'chance', oneIn: 20 })
+      expect(score).toEqual({ kind: 'chance', oneIn: count })
     }
   })
 

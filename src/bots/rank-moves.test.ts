@@ -31,9 +31,9 @@ describe('the order of the scores', () => {
     const bestFirst = [
       checkmate(bot, 1),
       checkmate(bot, 3),
-      points(5),
+      points(103), // nine queens and all other pieces against a bare king
       points(0),
-      points(-9),
+      points(-103),
       checkmate(other, 2),
     ]
     for (const given of [bestFirst, bestFirst.toReversed()]) {
