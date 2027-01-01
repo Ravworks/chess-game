@@ -28,9 +28,10 @@ function countPlayed(bot: Bot, state: GameState, times: number) {
   return counts
 }
 
-test('Random comes before Greedy', () => {
-  const labels = bots.map(({ label }) => label)
-  expect(labels.slice(0, 2)).toEqual(['Random', 'Greedy'])
+test('the bots are in the order in which the player sees them', () => {
+  expect(bots.map(({ name, label }) => [name, label])).toEqual([
+    ['random', 'Random'], ['greedy', 'Greedy'], ['thinker', 'Thinker'],
+  ])
 })
 
 describe.each(bots)('$label', (bot) => {

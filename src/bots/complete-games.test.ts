@@ -5,6 +5,8 @@ import { bots, createRandom } from '.'
 import type { Bot } from '.'
 
 const SEEDS = [1, 2, 3, 4, 5]
+// Thinker takes much longer to choose, so each pairing with it plays one game.
+const THINKER_SEEDS = [1]
 
 // Far more than a game should take. The 75-move rule ends every game, but without a
 // limit here, a mistake in it would make this test run forever.
@@ -31,14 +33,16 @@ const pairings = bots.flatMap((white) =>
 test.each(pairings)(
   'complete games of $white.label against $black.label',
   ({ white, black }) => {
-    const games = SEEDS.map((seed) => playGame(white, black, seed))
+    const hasThinker = [white, black].some(({ name }) => name === 'thinker')
+    const seeds = hasThinker ? THINKER_SEEDS : SEEDS
+    const games = seeds.map((seed) => playGame(white, black, seed))
     for (const { result } of games) expect(result).not.toBeNull()
 
     // The same seed gives the same game, and another seed another one. Repeating one
     // game is enough, and keeps the test short.
-    expect(playGame(white, black, SEEDS[0]!)).toEqual(games[0])
+    expect(playGame(white, black, seeds[0]!)).toEqual(games[0])
     const different = new Set(games.map(({ moves }) => JSON.stringify(moves)))
-    expect(different.size).toBe(SEEDS.length)
+    expect(different.size).toBe(seeds.length)
   },
   60_000,
 )
