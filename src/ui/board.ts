@@ -8,7 +8,7 @@ const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'] // the rows, from the top
 export type Board = {
   element: HTMLElement
   // Draws this state in place of the one that is on the board, with the selected
-  // piece and the squares it may go to marked.
+  // piece, the squares it may go to, the last move and a king in check marked.
   show(state: GameState, selected: Square | null): void
   // Holds the piece on this square at a point in the window, until the next show().
   drag(square: Square, x: number, y: number): void
@@ -38,7 +38,7 @@ export function createBoard(): Board {
   return {
     element,
     show(state, selected) {
-      const { position, turn, result, legalMoves, lastMove } = state
+      const { position, turn, result, legalMoves, lastMove, isCheck } = state
       const targets = new Map<Square, LegalMove>()
       for (const move of legalMoves) {
         if (move.from === selected) targets.set(move.to, move)
@@ -60,6 +60,8 @@ export function createBoard(): Board {
         mark(square, 'legal', target && (target.isCapture ? 'capture' : 'move'))
         const isFrom = name === lastMove?.from
         mark(square, 'lastMove', isFrom ? 'from' : name === lastMove?.to && 'to')
+        const isKingToMove = piece?.type === 'king' && piece.color === turn
+        mark(square, 'check', isCheck && isKingToMove && 'true')
       }
     },
     drag(name, x, y) {

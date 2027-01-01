@@ -8,6 +8,38 @@
   font: var(--panel-text-size) / 1.4 system-ui, sans-serif;
 }
 
+/* Always room for two lines, so that the buttons stay in their place. */
 .status {
+  min-height: 2lh;
   margin: 0;
+  text-wrap: balance;
+}
+
+.status.ended {
+  font-weight: 600;
+}
+
+/* "Claim draw" comes and goes, so it is the last one: the others never move, and a
+   second click on it cannot land on another button. */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.buttons button {
+  min-width: 130px;
+  padding: 7px 16px;
+  border: 1px solid var(--button-line-color);
+  border-radius: 6px;
+  background: var(--button-color);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  background: var(--button-hover-color);
 }

@@ -27,6 +27,14 @@ export const settings = {
   // the middle. 1 touches the edges of the square, higher leaves smaller corners.
   captureFreeSize: 1.06,
 
+  // The glow along the edges of the square of a king in check.
+  checkColor: '#c2402f',
+
+  // How far that glow is solid from the edge, and how wide it then fades out on both
+  // sides of that line, as parts of a square.
+  checkSize: 0.08,
+  checkBlur: 0.3,
+
   // The letters and numbers along the edges of the board.
   labelColor: '#5f6b5c',
 
@@ -60,6 +68,12 @@ export const settings = {
   panelWidth: 220,
   panelTextColor: '#3f473d',
   panelTextSize: 18, // in pixels
+
+  // The buttons in the panel: the inside, the inside under the mouse, and the line
+  // around them.
+  buttonColor: '#faf9f4',
+  buttonHoverColor: '#e4e8dc',
+  buttonLineColor: '#a9b5a2',
 
   // The least empty space between the board with its labels and the edge of the
   // window, in pixels. The board is as large as the rest of the window allows.

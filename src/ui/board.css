@@ -61,6 +61,13 @@ body {
   background-color: var(--selected-square-color);
 }
 
+/* A shadow inside the square, because the king can be selected as well. The colour of
+   that mark stays visible in the middle. */
+.square[data-check] {
+  box-shadow: inset 0 0 calc(var(--square-size) * var(--check-blur))
+    calc(var(--square-size) * var(--check-size)) var(--check-color);
+}
+
 /* These marks are pictures on top of the colour of the square, because a square can
    be one of the last move as well. */
 .square[data-legal='move'] {
