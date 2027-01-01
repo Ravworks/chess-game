@@ -25,7 +25,7 @@ When two ideas conflict, the one that fits the higher pillar wins.
    such as the piece a pawn promotes to.
 
 ## Examples
-- **Lichess:** clear pieces, quick and smooth moves, and controls that stay out
+- **Lichess:** clear pieces, quick moves, and controls that stay out
   of the way. Take the clarity, not the large number of features.
 
 ## Not this

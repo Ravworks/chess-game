@@ -23,10 +23,10 @@ chess pieces move. The game does not teach the rules.
 - A panel, which can be switched off, that shows the bot's move beside other
   options, each with the score from the bot's own logic
 - Each side played by the player or a bot, including bot against bot
-- Highlighted legal moves, a move list, undo and restart
+- Highlighted legal moves, the last move marked, a move list, undo and a new game
 - Arrows the player can draw on the board to plan ahead
 - A replay of the last game
-- Sound and animation
+- Sound
 
 ## Out of scope
 <!-- What a reader might expect but we are deliberately not doing now.
@@ -37,6 +37,7 @@ chess pieces move. The game does not teach the rules.
 - A clock
 - Saved games
 - Lessons
+- Pieces that slide from square to square. The last move is highlighted instead.
 
 ## Acceptance criteria
 <!-- The project is done when all of these are true. Each one must describe
@@ -46,16 +47,37 @@ chess pieces move. The game does not teach the rules.
 
 ### M1: Board
 
+M1 came before the rules. AC-3, AC-4 and AC-5 held until M2, whose rules replace
+them. The others stay true.
+
 | # | Criterion | Checked by |
 | :- | :- | :- |
 | AC-1 | The page shows a board of 8 by 8 squares with White at the bottom, a light square in the bottom right corner, and the letters a to h and numbers 1 to 8 along the edges. | verify |
 | AC-2 | When the page opens, all 32 pieces are in their official starting places. | verify |
-| AC-3 | Dragging a piece to any other square moves it there, whatever its type or colour and whoever moved last. | verify |
-| AC-4 | Clicking a piece selects it and marks it visibly. Clicking another square then moves it there, and clicking the same piece again cancels the selection. After any move or drag, nothing is selected. | verify |
-| AC-5 | A piece that moves to an occupied square replaces the piece there, whatever its type or colour. | verify |
+| AC-3 | *Replaced by AC-9 and AC-10.* Dragging a piece to any other square moves it there, whatever its type or colour and whoever moved last. | verify |
+| AC-4 | *Replaced by AC-10.* Clicking a piece selects it and marks it visibly. Clicking another square then moves it there, and clicking the same piece again cancels the selection. After any move or drag, nothing is selected. | verify |
+| AC-5 | *Replaced by AC-9.* A piece that moves to an occupied square replaces the piece there, whatever its type or colour. | verify |
 | AC-6 | Dropping a piece outside the board or on its own square, or clicking an empty square with nothing selected, changes no piece. | verify |
 | AC-7 | The whole board is visible without scrolling when the page area inside the browser window is 1280 by 600 or 1920 by 950 pixels. | verify |
 | AC-8 | The board looks calm, the pieces are easy to tell apart, and moving them feels pleasant. | human |
+
+### M2: Rules
+
+| # | Criterion | Checked by |
+| :- | :- | :- |
+| AC-9 | White moves first and the turns alternate. Only moves that the official rules allow are possible, by dragging or clicking, including castling (by moving the king two squares) and en passant. Anything else changes no piece. | verify |
+| AC-10 | Clicking a piece of the side to move selects it and marks it visibly. Clicking one of its legal squares moves it there, and clicking another piece of the same side selects that one instead. Clicking the same piece again, or any other square, cancels the selection. After any move or drag, nothing is selected. | verify |
+| AC-11 | A pawn that reaches the far side lets the player choose a queen, rook, bishop or knight. Cancelling the choice puts the pawn back, and it is still the same side's turn. | verify |
+| AC-12 | While a piece is selected or dragged, every square it may go to is marked, with captures marked differently, including en passant. No other square has such a mark. | verify |
+| AC-13 | After a move, the square the piece came from and the one it went to are both highlighted, until the next move or a new game. The piece is on its new square at once, without sliding, and the next move is possible immediately. | verify |
+| AC-14 | A king in check is clearly marked. Checkmate ends the game and shows who won. | verify |
+| AC-15 | The game ends as a draw by itself, and shows why, on stalemate, when too few pieces are left to win, when the same position occurs for the fifth time, and after 75 moves by each side without a capture or pawn move. | verify |
+| AC-16 | When the position on the board has occurred at least three times, or after 50 moves by each side without a capture or pawn move, a button lets the player claim a draw. It ends the game and shows why. At other times a draw cannot be claimed. | verify |
+| AC-17 | A "New game" button puts the official starting position back at any time, with White to move and nothing selected, marked or claimable. After a game has ended, no piece can be moved until it is pressed. | verify |
+| AC-18 | The page shows whose turn it is. This text, the result and the buttons are beside the board, never over it, and are visible together with the whole board without scrolling at the two sizes of AC-7. | verify |
+| AC-19 | These each have their own short sound: picking up or selecting a piece, putting it back without moving, a move, a capture, a check, and the end of the game. One move plays one sound, the most important: game end, then check, then capture, then move. | verify |
+| AC-20 | A button turns all sound off and on again, and shows which it is. Sound is on when the page opens. | verify |
+| AC-21 | Playing a game feels calm and satisfying, the marks are clear without being busy, and the sounds are pleasant. | human |
 
 ## Milestones
 <!-- The steps towards the end product, in order. Each one ends with something
@@ -66,12 +88,12 @@ milestone are added when it is planned. Workers build only the current one.
 
 | # | The human can try | Criteria |
 | :- | :- | :- |
-| M1 **Board** (current) | A chessboard with all pieces in their starting places, where any piece can be moved to any square. There are no turns or rules yet. | AC-1 to AC-8 |
-| M2 **Rules** | All the official rules, with turns, highlighted legal moves, check, checkmate and draws. The player moves both sides to test them, with simple sounds and animation. | Later |
+| M1 **Board** (done) | A chessboard with all pieces in their starting places, where any piece can be moved to any square. There are no turns or rules yet. | AC-1 to AC-8 |
+| M2 **Rules** (current) | All the official rules, with turns, highlighted legal and last moves, promotion, check, checkmate, draws, simple sounds and a button for a new game. The player moves both sides to test them. | AC-9 to AC-21 |
 | M3 **Bots** | Games against Random, Greedy or Thinker, with the scored options behind each bot move. | Later |
-| M4 **Game setup** | Choosing a colour or bot against bot, with a move list, undo and restart. | Later |
+| M4 **Game setup** | Choosing a colour or bot against bot, with a move list and undo. | Later |
 | M5 **Planning and replay** | Drawing arrows to plan ahead, and scrolling through the last game. | Later |
-| M6 **Polish** | The finished feel, with a refined look, sound and animation. | Later |
+| M6 **Polish** | The finished feel, with a refined look and sound. | Later |
 
 ## Interfaces
 <!-- Data formats, function signatures or APIs that separate parts must agree
@@ -98,13 +120,130 @@ startPosition(): Position
 // Never changes the position it is given. Returns a new position with the piece
 // moved, replacing any piece on `to`. If `from` is empty or equal to `to`, it
 // returns the same object. Throws if a square is not 'a1' to 'h8'.
-// M2 replaces this function with one that follows the rules of chess.
+// Replaced in M2, together with startPosition.
 movePiece(position: Position, from: Square, to: Square): Position
 ```
 
 On the page, each square is an element with `data-square="e4"`, and with
 `data-piece="white-knight"` when a piece is on it. The selected square also has
 `data-selected="true"`. The checks use these to find squares and pieces.
+
+### M2: Rules
+
+The division between `src/rules`, `src/ui` and `src/settings.ts` stays as in M1.
+chess.js is used only inside `src/rules`, and none of its types or values leave it.
+
+**The rules.** A game state is one moment in a game. It never changes: each
+function returns a new one. An older state therefore stays usable, which undo needs
+in M4. `Color`, `PieceType`, `Piece`, `Square` and `Position` stay as they are.
+`startPosition` and `movePiece` go away once the page uses these instead:
+
+```ts
+// src/rules
+type PromotionType = 'queen' | 'rook' | 'bishop' | 'knight'
+type Move = { from: Square; to: Square; promotion?: PromotionType }
+
+// A move that is allowed, or was played. Castling is the move of the king. A
+// promotion is four legal moves, one for each piece.
+type LegalMove = Move & { isCapture: boolean } // also true for en passant
+
+type DrawClaim = 'threefold-repetition' | 'fifty-moves'
+type Result =
+  | { winner: Color; reason: 'checkmate' }
+  | {
+      winner: null
+      reason:
+        | 'stalemate'
+        | 'insufficient-material'
+        | 'fivefold-repetition'
+        | 'seventy-five-moves'
+        | DrawClaim // ended by claimDraw
+    }
+
+type GameState = {
+  readonly position: Position
+  readonly turn: Color
+  readonly legalMoves: readonly LegalMove[] // empty once the game has ended
+  readonly isCheck: boolean                 // also true at checkmate
+  readonly result: Result | null            // null while the game goes on
+  readonly drawClaim: DrawClaim | null      // the draw that can be claimed now
+  readonly lastMove: LegalMove | null       // null before the first move
+}
+
+// Starts from the official starting position, or from a position in FEN, the
+// usual way to write one as text. Throws if the FEN is not valid.
+startGame(fen?: string): GameState
+
+// Throws if the move is not one of `legalMoves`, for example because the
+// promotion is missing. The screen only offers legal moves.
+playMove(state: GameState, move: Move): GameState
+
+// Throws if `drawClaim` is null.
+claimDraw(state: GameState): GameState
+```
+
+If several reasons apply at once, the first in this order counts: checkmate,
+stalemate, insufficient material, five repetitions, 75 moves. For claims, three
+repetitions come before 50 moves. The position a game starts from counts as its
+first occurrence. The state may hold more, such as how often each position occurred,
+but nothing outside `src/rules` uses that.
+
+**The current game.** `src/ui/game.ts` holds the one game on the page. The board,
+the panel and the sounds all use it, and do not know about each other.
+
+```ts
+// src/ui/game.ts
+// What just happened. Each action gives one event, the most important that fits:
+// game-end, then check, then capture, then move.
+type GameEvent =
+  | 'pick-up' | 'put-back'
+  | 'move' | 'capture' | 'check' | 'game-end'
+  | 'new-game' // has no sound
+
+type CurrentGame = {
+  readonly state: GameState
+  readonly selected: Square | null // the piece that is selected or being dragged
+  pickUp(square: Square): void     // no event if it is already selected
+  putBack(): void                  // no event if nothing is selected
+  play(move: Move): void           // also clears the selection, without 'put-back'
+  claimDraw(): void                // 'game-end'
+  startAgain(): void               // from the official starting position
+  // Calls the listener after each event, when `state` and `selected` are up to date.
+  onEvent(listener: (event: GameEvent) => void): void
+}
+
+createGame(start: GameState): CurrentGame
+```
+
+Selecting another piece of the same side is one `pick-up`. Dropping a piece where it
+may not go, and cancelling a promotion, are each a `put-back`.
+
+**Choosing a promotion.** `src/ui/promotion.ts` asks the player, and the caller plays
+the move. While the choice is open, the rest of the page does not respond.
+
+```ts
+// src/ui/promotion.ts
+// `square` is where the pawn arrives. Gives null when the player cancels, by
+// pressing Escape or clicking anywhere else.
+choosePromotion(color: Color, square: Square): Promise<PromotionType | null>
+```
+
+**What the page tests use.** `data-square`, `data-piece` and `data-selected` stay as
+in M1, and `data-selected` also marks the square of a piece being dragged. New are:
+
+- `data-legal="move"` or `data-legal="capture"` on each square the selected piece may
+  go to
+- `data-last-move="from"` and `data-last-move="to"` on the squares of the last move.
+  For castling, these are the squares of the king.
+- `data-check="true"` on the square of a king in check
+- An element with the role `status` that holds the turn and the result as text
+- Buttons, found by their names: "New game", "Claim draw", "Sound", and "Queen",
+  "Rook", "Bishop" and "Knight" in the promotion choice. "Claim draw" is only on the
+  page when a draw can be claimed. "Sound" has `aria-pressed`, which is `true` when
+  sound is on.
+- `/?position=<FEN>`, encoded as a part of a web address, opens the page with that
+  position. It is for tests only: nothing on the page mentions it, and "New game"
+  always gives the official starting position. A FEN that is not valid is an error.
 
 ## Constraints
 <!-- Fixed technology, budget, performance, privacy or licence limits. -->
