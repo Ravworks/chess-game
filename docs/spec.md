@@ -166,7 +166,7 @@ type GameState = {
   readonly legalMoves: readonly LegalMove[] // empty once the game has ended
   readonly isCheck: boolean                 // also true at checkmate
   readonly result: Result | null            // null while the game goes on
-  readonly drawClaim: DrawClaim | null      // the draw that can be claimed now
+  readonly drawClaim: DrawClaim | null      // null if none, or once the game has ended
   readonly lastMove: LegalMove | null       // null before the first move
 }
 
@@ -188,6 +188,10 @@ repetitions come before 50 moves. The position a game starts from counts as its
 first occurrence. The state may hold more, such as how often each position occurred,
 but nothing outside `src/rules` uses that.
 
+A state lists all its legal moves with their details, which suits the page but is
+slow to do many thousands of times. Thinker's search in M3 therefore needs its own
+faster function in `src/rules`, beside these (see D-5).
+
 **The current game.** `src/ui/game.ts` holds the one game on the page. The board,
 the panel and the sounds all use it, and do not know about each other.
 
@@ -203,9 +207,12 @@ type GameEvent =
 type CurrentGame = {
   readonly state: GameState
   readonly selected: Square | null // the piece that is selected or being dragged
-  pickUp(square: Square): void     // no event if it is already selected
+  // Does nothing if the piece is already selected, if the square has no piece of the
+  // side to move, or if the game has ended.
+  pickUp(square: Square): void
   putBack(): void                  // no event if nothing is selected
-  play(move: Move): void           // also clears the selection, without 'put-back'
+  // These three also clear the selection, without a 'put-back'.
+  play(move: Move): void
   claimDraw(): void                // 'game-end'
   startAgain(): void               // from the official starting position
   // Calls the listener after each event, when `state` and `selected` are up to date.
@@ -219,7 +226,8 @@ Selecting another piece of the same side is one `pick-up`. Dropping a piece wher
 may not go, and cancelling a promotion, are each a `put-back`.
 
 **Choosing a promotion.** `src/ui/promotion.ts` asks the player, and the caller plays
-the move. While the choice is open, the rest of the page does not respond.
+the move. While the choice is open, the rest of the page does not respond, and the
+pawn stays on its old square, still selected.
 
 ```ts
 // src/ui/promotion.ts
