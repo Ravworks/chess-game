@@ -13,4 +13,3 @@ export type {
   Square,
 } from './types'
 export { claimDraw, playMove, startGame } from './game'
-export { movePiece, startPosition } from './position'

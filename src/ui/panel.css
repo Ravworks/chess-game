@@ -1,0 +1,13 @@
+/* As high as the board, and always equally wide, so that the board stays in its
+   place whatever the panel shows. Where it goes on the page is in board.css. */
+.panel {
+  box-sizing: border-box;
+  width: var(--panel-width);
+  padding-right: var(--window-margin);
+  color: var(--panel-text-color);
+  font: var(--panel-text-size) / 1.4 system-ui, sans-serif;
+}
+
+.status {
+  margin: 0;
+}

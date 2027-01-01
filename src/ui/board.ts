@@ -1,4 +1,4 @@
-import type { Position, Square } from '../rules/types'
+import type { GameState, LegalMove, Square } from '../rules/types'
 import './board.css'
 import { drawPiece, pieceName } from './pieces'
 
@@ -7,10 +7,9 @@ const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'] // the rows, from the top
 
 export type Board = {
   element: HTMLElement
-  // Draws this position in place of the one that is on the board.
-  show(position: Position): void
-  // Marks this square as the selected one, or none.
-  select(square: Square | null): void
+  // Draws this state in place of the one that is on the board, with the selected
+  // piece and the squares it may go to marked.
+  show(state: GameState, selected: Square | null): void
   // Holds the piece on this square at a point in the window, until the next show().
   drag(square: Square, x: number, y: number): void
   // The square at a point in the window, or null outside the squares.
@@ -38,7 +37,13 @@ export function createBoard(): Board {
 
   return {
     element,
-    show(position) {
+    show(state, selected) {
+      const { position, turn, result, legalMoves, lastMove } = state
+      const targets = new Map<Square, LegalMove>()
+      for (const move of legalMoves) {
+        if (move.from === selected) targets.set(move.to, move)
+      }
+
       for (const [name, square] of squares) {
         const piece = position.get(name)
         if (piece) {
@@ -48,12 +53,13 @@ export function createBoard(): Board {
           delete square.dataset.piece
           square.replaceChildren()
         }
-      }
-    },
-    select(selected) {
-      for (const [name, square] of squares) {
-        if (name === selected) square.dataset.selected = 'true'
-        else delete square.dataset.selected
+        square.classList.toggle('movable', !result && piece?.color === turn)
+
+        mark(square, 'selected', name === selected && 'true')
+        const target = targets.get(name)
+        mark(square, 'legal', target && (target.isCapture ? 'capture' : 'move'))
+        const isFrom = name === lastMove?.from
+        mark(square, 'lastMove', isFrom ? 'from' : name === lastMove?.to && 'to')
       }
     },
     drag(name, x, y) {
@@ -69,6 +75,16 @@ export function createBoard(): Board {
       return square?.dataset.square ?? null
     },
   }
+}
+
+// Sets a data attribute of the square, or removes it if there is no value.
+function mark(
+  square: HTMLElement,
+  name: string,
+  value: string | false | undefined,
+): void {
+  if (value) square.dataset[name] = value
+  else delete square.dataset[name]
 }
 
 function createLabel(kind: 'file' | 'rank', text: string): HTMLElement {

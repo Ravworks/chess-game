@@ -11,6 +11,22 @@ export const settings = {
   // The square of the selected piece, or of the piece that is being dragged.
   selectedSquareColor: '#dcc873',
 
+  // The two squares of the last move: where the piece came from and where it went.
+  lastMoveSquareColor: '#a9c3cf',
+
+  // The dot on an empty square where the selected piece may go.
+  legalMoveColor: '#48624e',
+
+  // The width of that dot, as a part of its square.
+  legalMoveSize: 0.28,
+
+  // The corners of a square where the selected piece may capture.
+  captureColor: '#c4694f',
+
+  // How much of the square stays free of those corners, as the width of a circle in
+  // the middle. 1 touches the edges of the square, higher leaves smaller corners.
+  captureFreeSize: 1.06,
+
   // The letters and numbers along the edges of the board.
   labelColor: '#5f6b5c',
 
@@ -38,6 +54,12 @@ export const settings = {
 
   // The height of the letters and numbers, in pixels.
   labelTextSize: 14,
+
+  // The panel beside the board. It always keeps this width, in pixels, so that the
+  // board does not move when the text changes.
+  panelWidth: 220,
+  panelTextColor: '#3f473d',
+  panelTextSize: 18, // in pixels
 
   // The least empty space between the board with its labels and the edge of the
   // window, in pixels. The board is as large as the rest of the window allows.

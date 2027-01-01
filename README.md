@@ -14,9 +14,11 @@ The project is also a practical example of building software with AI agents,
 directed by a human.
 
 ## Status
-The board opens with all pieces in their starting places. You can move any piece to
-any square, by dragging it or by clicking the piece and then the square. There are
-no turns, rules or bots yet: the rules come next.
+You can play both sides of a game by the official rules, by dragging a piece or by
+clicking it and then a square. The board marks where the piece may go and what the
+last move was, and the text beside it says whose turn it is. For now, a pawn that
+reaches the far side always becomes a queen, and the page does not show check or how
+a game ended. To start again, reload the page. There are no bots yet.
 `docs/spec.md` describes what will be built, and in which steps.
 
 ## Start the game
