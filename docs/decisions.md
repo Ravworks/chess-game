@@ -20,6 +20,65 @@ What has been settled, and why. Newest first.
 
 -->
 
+## D-20: The sounds are soft knocks on wood
+- **Date:** 2027-01-01
+- **Decided by:** human, "for now" (#23)
+- **Why:** They sound like pieces on a wooden board, and were made to be the least
+  tiring. New sounds should fit them.
+- **Rejected:** Bells: more musical, but further from a real board. Drops: playful,
+  and more like an app. All three are in `docs/taste/sounds`.
+- **Reconsider if:** the sounds become tiring, or are refined in M6.
+
+## D-19: A king in check has a red glow
+- **Date:** 2027-01-01
+- **Decided by:** human, "for now" (#21)
+- **Why:** It stands out at once, differs from the sharp red corners of a capture, and
+  leaves the yellow of a selected king visible.
+- **Rejected:** A red ring: flatter, but takes up less space. A red square: the hardest
+  to miss, but it hides the yellow. Pictures of all three are in
+  `docs/taste/check-mark`.
+- **Reconsider if:** the look is refined in M6.
+
+## D-18: Dots, red corners and blue squares mark the moves
+- **Date:** 2027-01-01
+- **Decided by:** human, "for now" (#20)
+- **Why:** A dot where a piece may go, red corners around a capture, and soft blue
+  squares for the last move. It stays calm even for a queen with many moves.
+- **Rejected:** Whole coloured squares: they colour a large part of the board. Dots and
+  green rings: captures are easier to overlook. Pictures of all three are in
+  `docs/taste/move-marks`.
+- **Reconsider if:** the look is refined in M6.
+
+## D-17: Another bot takes over the game that is going on
+- **Date:** 2027-01-01
+- **Decided by:** human
+- **Why:** Choosing another bot during a game should not wipe out the game by accident.
+  It also lets the player compare bots in the same position.
+- **Rejected:** Starting a new game: clearer whom you won against, but easy to do by
+  mistake.
+- **Reconsider if:** the game setup of M4 makes it confusing.
+
+## D-16: Our own fast look-ahead, only for thinking
+- **Date:** 2027-01-01
+- **Decided by:** human, on the advice of the director
+- **Why:** The panel shows real scores, so Thinker must work out every move exactly. In
+  a rough trial in three positions, that took chess.js 0.2 to 2 seconds a move, and a
+  small version of our own at most 0.03, with the same scores. chess.js still decides
+  every move that is played (D-5), and tests compare the two, so a mistake in ours
+  cannot put an illegal move on the board.
+- **Rejected:** The hidden parts of chess.js: less code and at most 0.4 seconds, but an
+  update could break them. Searching in the background: the page would not freeze, but
+  the bot would still be slow.
+- **Reconsider if:** the two turn out to be hard to keep the same.
+
+## D-15: Thinker prefers the quickest checkmate
+- **Date:** 2027-01-01
+- **Decided by:** human
+- **Why:** D-9 makes every checkmate equally good. Thinker could then keep postponing a
+  win it already has.
+- **Rejected:** Treating them the same: one rule less, but it looks like a mistake.
+- **Reconsider if:** Thinker looks further ahead.
+
 ## D-14: Which sounds there are
 - **Date:** 2027-01-01
 - **Decided by:** human
@@ -76,9 +135,9 @@ What has been settled, and why. Newest first.
 - **Reconsider if:** the human expects something else when trying them.
 
 ## D-9: How the bots score their moves
-- **Status:** to be confirmed when M3 is planned
 - **Date:** 2026-12-31
-- **Decided by:** director
+- **Decided by:** director. The human agreed with the idea of each bot on 2027-01-01.
+  D-15 adds to it.
 - **Why:** Each score must be simple enough to check by hand. Pieces count as
   pawn 1, knight 3, bishop 3, rook 5 and queen 9.
   - Random gives every legal move the same chance.
@@ -92,7 +151,8 @@ What has been settled, and why. Newest first.
   that are hard to explain.
 - **Known limits:** Thinker does not look past its last move, so it can take a
   protected piece there and miss that it will be taken back. It has no opinion
-  about quiet positions, so it plays those at random.
+  about quiet positions, so it plays those at random. It sees a draw by stalemate or
+  too few pieces, but not by repetition or the 75-move rule.
 - **Reconsider if:** the human finds the bots too weak, too strong or too alike.
 
 ## D-8: Start with a board without rules

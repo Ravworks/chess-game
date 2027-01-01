@@ -63,6 +63,9 @@ them. The others stay true.
 
 ### M2: Rules
 
+Since M3, a bot can have the move. AC-10, AC-12, AC-13 and AC-16 are about the
+player's own turn. AC-24 says what the player can do during the turn of a bot.
+
 | # | Criterion | Checked by |
 | :- | :- | :- |
 | AC-9 | White moves first and the turns alternate. Only moves that the official rules allow are possible, by dragging or clicking, including castling (by moving the king two squares) and en passant. Anything else changes no piece. | verify |
@@ -79,6 +82,21 @@ them. The others stay true.
 | AC-20 | A button turns all sound off and on again, and shows which it is. Sound is on when the page opens. | verify |
 | AC-21 | Playing a game feels calm and satisfying, the marks are clear without being busy, and the sounds are pleasant. | human |
 
+### M3: Bots
+
+| # | Criterion | Checked by |
+| :- | :- | :- |
+| AC-22 | The player has White and the chosen bot has Black. The bot answers each move of the player with one legal move, until the game ends. | verify |
+| AC-23 | Beside the board, the player can choose Random, Greedy or Thinker, and see which one is playing. Random is chosen when the page opens. Choosing another bot continues the game, and the new bot plays from the next bot move on. "New game" keeps the chosen bot. | verify |
+| AC-24 | During the turn of a bot, the player cannot select or move a piece or claim a draw. "New game" still works, and a move the bot was about to make never appears in the new game. | verify |
+| AC-25 | A bot moves after a short, fixed pause, with the same highlights and sounds as the player. Choosing a move never holds up the page for more than a quarter of a second. | verify |
+| AC-26 | Random can play every legal move, each with the same chance. | verify |
+| AC-27 | Greedy plays a move that wins the most points at once, by a capture, including en passant, a promotion, or both. | verify |
+| AC-28 | Thinker plays a move with the best score three single moves ahead, as D-9 and D-15 describe. If it can give checkmate at once, it does. | verify |
+| AC-29 | After each bot move, a panel shows that move and up to four others, the best first, each with the score the bot used, and how many moves were equally good. A button hides and shows the panel. It is shown when the page opens. It is never over the board, and everything beside the board is visible together with the whole board without scrolling at the two sizes of AC-7. | verify |
+| AC-30 | Every bot plays complete games with either colour against every bot, itself included, without the screen. All moves are legal and every game ends. The same random seed gives the same game. | verify |
+| AC-31 | The moves of each bot make sense from its scores, the bots feel different from each other, and the pace is calm. | human |
+
 ## Milestones
 <!-- The steps towards the end product, in order. Each one ends with something
      the human can try and judge. One milestone is fine for a small project.
@@ -89,8 +107,8 @@ milestone are added when it is planned. Workers build only the current one.
 | # | The human can try | Criteria |
 | :- | :- | :- |
 | M1 **Board** (done) | A chessboard with all pieces in their starting places, where any piece can be moved to any square. There are no turns or rules yet. | AC-1 to AC-8 |
-| M2 **Rules** (current) | All the official rules, with turns, highlighted legal and last moves, promotion, check, checkmate, draws, simple sounds and a button for a new game. The player moves both sides to test them. | AC-9 to AC-21 |
-| M3 **Bots** | Games against Random, Greedy or Thinker, with the scored options behind each bot move. | Later |
+| M2 **Rules** (done) | All the official rules, with turns, highlighted legal and last moves, promotion, check, checkmate, draws, simple sounds and a button for a new game. The player moves both sides to test them. | AC-9 to AC-21 |
+| M3 **Bots** (current) | Games against Random, Greedy or Thinker, with the scored options behind each bot move. The player has White. | AC-22 to AC-31 |
 | M4 **Game setup** | Choosing a colour or bot against bot, with a move list and undo. | Later |
 | M5 **Planning and replay** | Drawing arrows to plan ahead, and scrolling through the last game. | Later |
 | M6 **Polish** | The finished feel, with a refined look and sound. | Later |
@@ -252,6 +270,136 @@ in M1, and `data-selected` also marks the square of a piece being dragged. New a
 - `/?position=<FEN>`, encoded as a part of a web address, opens the page with that
   position. It is for tests only: nothing on the page mentions it, and "New game"
   always gives the official starting position. A FEN that is not valid is an error.
+
+### M3: Bots
+
+`src/bots` holds the bots. It runs without a browser, and uses `src/rules` only
+through its `index.ts`. `src/ui` uses the bots only through `src/bots/index.ts`.
+Everything of M2 stays, with the additions below.
+
+**Looking ahead.** A faster way to try moves, only for a bot that looks ahead. The
+moves that are really played still go through `playMove`.
+
+```ts
+// src/rules
+type LookAheadMove = Move & { readonly captured: PieceType | null } // 'pawn' for en passant
+
+// One position that changes with each move, unlike a GameState. It knows nothing of
+// repetitions or the 50 and 75 moves.
+type LookAhead = {
+  readonly turn: Color
+  legalMoves(): LookAheadMove[]     // empty at checkmate and stalemate
+  hasLegalMove(): boolean           // the same as legalMoves().length > 0, but faster
+  isCheck(): boolean
+  isInsufficientMaterial(): boolean // the same answer as the rules of M2
+  play(move: LookAheadMove): void   // only a move that legalMoves() gave for this position
+  undo(): void                      // takes back the last play(), throws if there is none
+}
+
+// Starts from the position of this state, which it never changes.
+startLookAhead(state: GameState): LookAhead
+```
+
+**The bots.** All three work through one type. The page lists whatever is in `bots`.
+
+```ts
+// src/bots
+type BotName = 'random' | 'greedy' | 'thinker'
+
+type Score =
+  | { kind: 'chance'; oneIn: number }  // Random: the number of legal moves
+  // Greedy: the points this move wins. Thinker: its points minus those of the other
+  // side, three single moves ahead. A draw is 0.
+  | { kind: 'points'; points: number }
+  // Thinker only. After how many single moves the game ends, counting this one as 1.
+  | { kind: 'checkmate'; winner: Color; after: number }
+
+type ScoredMove = { readonly move: LegalMove; readonly score: Score }
+
+type BotChoice = {
+  readonly options: readonly ScoredMove[] // every legal move, the best first
+  readonly equallyGood: number            // how many share the best score, at least 1
+}                                         // the bot plays options[0]
+
+type Bot = {
+  readonly name: BotName
+  readonly label: string // 'Random', as the player sees it
+  readonly idea: string  // its rule in one short sentence, for the player
+  // `random` gives numbers from 0 up to but not including 1, like Math.random.
+  // Throws if the game has ended.
+  choose(state: GameState, random: () => number): BotChoice
+}
+
+const bots: readonly Bot[] // Random, Greedy, Thinker, in this order
+
+// Always gives the same numbers for the same seed.
+createRandom(seed: number): () => number
+```
+
+The order of the scores, from the best: the bot gives checkmate, sooner before later;
+points, from high to low; the bot is checkmated. Moves with the same score are in
+random order, each order with the same chance, so the bot and the panel use the same
+list. Every score is exact: a bot may skip work only if that changes no score.
+
+**The players.** `src/ui/game.ts` knows who plays each side, so that M4 only has to let
+the player choose it.
+
+```ts
+// src/ui/game.ts
+type Player = 'person' | BotName
+
+type BotTurn = {
+  readonly bot: BotName
+  readonly before: GameState // in which the bot chose
+  readonly choice: BotChoice
+}
+
+// GameEvent gets one more: 'new-player', which has no sound.
+
+type CurrentGame = {
+  // ...everything of M2. `pickUp` now also does nothing when a bot has the move.
+  readonly players: Readonly<Record<Color, Player>>
+  readonly canClaimDraw: boolean       // there is a claim, and a person has the move
+  readonly lastBotTurn: BotTurn | null // null before the first, and after startAgain
+  // Gives 'new-player'. Nothing happens if this already is the player. Clears the
+  // selection if this side has the move. The game goes on.
+  setPlayer(color: Color, player: Player): void
+  // Plays options[0] and keeps the turn as lastBotTurn. Gives the same event as play().
+  playBotTurn(turn: BotTurn): void
+}
+
+createGame(start: GameState, players: Record<Color, Player>): CurrentGame
+```
+
+`claimDraw` throws when `canClaimDraw` is false. `startAgain` keeps the players.
+
+`src/ui/bot-turns.ts` waits and lets the bot move. The pause is in `src/settings.ts`.
+When it ends, the bot that is the player at that moment chooses. If the game has
+changed since the pause began, nothing is played.
+
+```ts
+// src/ui/bot-turns.ts
+// Also starts at once if a bot has the move now.
+letBotsPlay(game: CurrentGame, random: () => number): void
+```
+
+**What the page tests use.** New are:
+
+- A `<select>` with the name "Opponent", with the labels of the bots
+- A button "Scores" with `aria-pressed`, which is `true` when the panel is shown
+- The panel, an element with the role `region` and the name "Bot scores". It is on the
+  page, and empty of moves, before the first bot move.
+- In it, `data-option="g8f6"` on each move, or `data-option="a2a1-queen"` for a
+  promotion, in the order of the bot, and `data-played="true"` on the one it played
+- The text of a score, in an element with `data-score` inside its move: "1 in 20" for a
+  chance, "+3", "0" or "−3" for points, and for a checkmate "Checkmate" (after 1),
+  "Checkmate in 2" (after 3) or "Gets checkmated" (by the other side)
+- An element with `data-equally-good="12"`, whose text says the same
+- `/?opponent=greedy`, or the name of another bot, opens the page with that bot, and
+  `/?opponent=none` without one, so that the test moves both sides as in M2.
+  `/?seed=7` gives the bots `createRandom(7)` instead of `Math.random`. Both can be
+  combined with `position`, are for tests only like it, and give an error if the value
+  is not valid.
 
 ## Constraints
 <!-- Fixed technology, budget, performance, privacy or licence limits. -->
