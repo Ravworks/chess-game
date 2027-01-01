@@ -41,6 +41,7 @@ const WINDOWS = [
   { about: 'very low', width: 1280, height: 300, side: 'right', scrolls: true },
   { about: 'half a screen', width: 960, height: 950, side: 'right', scrolls: false },
   { about: 'narrow', width: 700, height: 900, side: 'below', scrolls: false },
+  { about: 'almost room for two columns', width: 560, height: 800, side: 'below', scrolls: true },
   { about: 'narrower', width: 500, height: 800, side: 'below', scrolls: true },
   { about: '1920 by 950 at 500%', width: 384, height: 190, side: 'below', scrolls: true },
   { about: 'very narrow', width: 340, height: 700, side: 'below', scrolls: true },
@@ -78,7 +79,8 @@ for (const { about, width, height, side, scrolls } of WINDOWS) {
         document.documentElement
       return { clientWidth, clientHeight, scrollWidth, scrollHeight }
     })
-    expect(room.scrollWidth, 'no scrolling sideways').toBe(room.clientWidth)
+    // Less when the page keeps room for a scrollbar that is not there.
+    expect(room.scrollWidth, 'no scrolling sideways').toBeLessThanOrEqual(room.clientWidth)
     if (!scrolls) expect(room.scrollHeight).toBe(room.clientHeight)
 
     // The board has square squares of one size.
@@ -155,10 +157,14 @@ test('changing the window gives the same page as opening it in that size', async
     await openFullPanel(page)
     layouts.push(await readLayout(page))
   }
-  // Without opening the page again, in the other direction.
-  for (const [index, { about, width, height }] of [...WINDOWS.entries()].reverse()) {
-    await page.setViewportSize({ width, height })
-    expect(await readLayout(page), about).toEqual(layouts[index])
+  // Without opening the page again: from a window that scrolls, and from a large one.
+  for (const from of [{ width: 400, height: 400 }, { width: 1920, height: 950 }]) {
+    for (const [index, { about, width, height }] of WINDOWS.entries()) {
+      await page.setViewportSize(from)
+      await readLayout(page)
+      await page.setViewportSize({ width, height })
+      expect(await readLayout(page), about).toEqual(layouts[index])
+    }
   }
 })
 

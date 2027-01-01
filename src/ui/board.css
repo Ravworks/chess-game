@@ -67,6 +67,12 @@ body {
 /* A narrow window: the panel goes below the board. There the board leaves room for the
    panel, unless its squares would get smaller than 48 pixels. Then the page scrolls. */
 @media (max-width: 600px), (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  /* Always keep room for the scrollbar. Otherwise it changes the width, which changes
+     the height, which can decide whether there is a scrollbar. */
+  :root {
+    scrollbar-gutter: stable;
+  }
+
   #app {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
