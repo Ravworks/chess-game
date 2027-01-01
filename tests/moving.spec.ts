@@ -234,6 +234,14 @@ test.describe('clicking', () => {
     await page.mouse.move(x + settings.dragStartDistance - 1, y)
     await page.mouse.up()
     await expectBoard(page, {}, E2_SELECTED)
+
+    // Also when it crosses the line to the next square.
+    const e4 = await boxOf(squareOf(page, 'e4'))
+    await page.mouse.move(e4.x + e4.width / 2, e4.y + 1)
+    await page.mouse.down()
+    await page.mouse.move(e4.x + e4.width / 2, e4.y - 1)
+    await page.mouse.up()
+    await expectBoard(page, E4, AFTER_E4)
   })
 })
 

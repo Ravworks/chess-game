@@ -93,8 +93,8 @@ export function letPlayerMove(board: Board, game: CurrentGame): void {
       // back. A click only cancels if the piece was already selected.
       if (ended.hasMoved) moveTo(ended.square, target)
       else if (ended.wasSelected) game.putBack()
-    } else if (game.selected && target === ended.square) {
-      moveTo(game.selected, target) // the second click
+    } else if (game.selected && (!ended.hasMoved || target === ended.square)) {
+      moveTo(game.selected, ended.square) // the second click
     }
     // Otherwise nothing was selected, or the mouse slid off the square: not a click.
   })
